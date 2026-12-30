@@ -1982,16 +1982,14 @@ h1, h2, h3, h4 { letter-spacing: -.025em; }
   pointer-events:none !important;
   background:linear-gradient(90deg,#d99d00 0%,#ffdf45 18%,#fffbd2 50%,#ffdf45 82%,#d99d00 100%) !important;
   box-shadow:0 0 5px 1px rgba(255,216,55,.95),0 0 14px 4px rgba(255,207,38,.75),0 0 28px 8px rgba(255,205,28,.35) !important;
-  transform:translateY(0);
   animation:portraitFaceScanFinal 3.2s linear infinite !important;
 }
 @keyframes portraitFaceScanFinal {
-  0% { transform:translateY(0); opacity:0; }
-  5% { opacity:1; }
-  92% { transform:translateY(var(--portrait-scan-distance, 0px)); opacity:1; }
-  100% { transform:translateY(var(--portrait-scan-distance, 0px)); opacity:0; }
+  0% { top:-2px; opacity:0; }
+  5% { top:0; opacity:1; }
+  92% { top:calc(100% - 4px); opacity:1; }
+  100% { top:calc(100% - 4px); opacity:0; }
 }
-.profile-photo-wrap { --portrait-scan-distance: calc(100% - 4px); }
 
 /* Custom service picker replaces the browser's unstyled option popup. */
 .project-type-field { position:relative; }

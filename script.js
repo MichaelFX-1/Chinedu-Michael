@@ -137,21 +137,6 @@ const platformTools = [
 ];
 
 /* Orbit + bar visualization data (NEW — complements the existing tool grids) */
-const ecosystem = [
-  { code: "HT", name: "HTML5", pct: 100, tone: "#ef4444" },
-  { code: "CS", name: "CSS3", pct: 100, tone: "#3b82f6" },
-  { code: "JS", name: "JavaScript (ES6+)", pct: 100, tone: "#eab308" },
-  { code: "TS", name: "TypeScript", pct: 100, tone: "#3178c6" },
-  { code: "Rx", name: "React", pct: 100, tone: "#61dafb" },
-  { code: "TW", name: "Tailwind CSS", pct: 100, tone: "#06b6d4" },
-  { code: "RT", name: "Redux Toolkit", pct: 100, tone: "#764abc" },
-  { code: "AP", name: "REST API Integration", pct: 100, tone: "#10b981" },
-  { code: "Gi", name: "Git / GitHub", pct: 100, tone: "#f97316" },
-  { code: "VD", name: "Vercel / Netlify", pct: 100, tone: "#0f172a" },
-  { code: "CD", name: "Chrome DevTools", pct: 100, tone: "#4285f4" },
-  { code: "Fg", name: "Figma", pct: 100, tone: "#f24e1e" }
-];
-
 /* Experience now uses the same project-card template (cover + code snippet)
    so the "Companies I'm working with" section visually matches the brief. */
 const experience = [

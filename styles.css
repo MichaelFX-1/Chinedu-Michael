@@ -1034,3 +1034,139 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 }
 @media(min-width:861px) and (max-width:1100px){.nav-links{gap:.65rem}.nav-links a{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.motion-ready .reveal{opacity:1;transform:none}}
+
+
+/* =========================================================
+   LIQUID GLASS REFINEMENT — contact contrast, depth & motion
+   ========================================================= */
+:root {
+  --glass-surface: rgba(255,255,255,.62);
+  --glass-highlight: rgba(255,255,255,.88);
+  --glass-edge: rgba(255,255,255,.78);
+  --glass-shadow: 0 22px 60px rgba(25,61,101,.12), inset 0 1px 0 rgba(255,255,255,.9);
+  --motion-spring: cubic-bezier(.2,.8,.2,1);
+}
+[data-theme="dark"] {
+  --glass-surface: rgba(18,35,56,.66);
+  --glass-highlight: rgba(255,255,255,.12);
+  --glass-edge: rgba(190,215,240,.18);
+  --glass-shadow: 0 24px 64px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.contact-card {
+  color: var(--fg) !important;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(76,153,225,.17), transparent 48%),
+    radial-gradient(ellipse at 100% 100%, rgba(242,201,76,.13), transparent 42%),
+    var(--glass-surface) !important;
+  border: 1px solid var(--glass-edge) !important;
+  box-shadow: var(--glass-shadow), 0 12px 35px rgba(20,54,91,.07) !important;
+  backdrop-filter: blur(26px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(175%) !important;
+}
+.contact-card::before {
+  z-index: -1;
+  opacity: .36;
+  background-image:
+    linear-gradient(rgba(90,135,180,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90,135,180,.12) 1px, transparent 1px) !important;
+}
+[data-theme="dark"] .contact-card::before {
+  background-image:
+    linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px) !important;
+}
+.cc-status {
+  color: var(--primary) !important;
+  background: var(--glass-highlight) !important;
+  border-color: var(--border) !important;
+}
+.cc-title, .cc-lead, .cc-tile, .cc-btn-ghost { color: var(--fg); }
+.cc-title em { color: #946d00 !important; }
+[data-theme="dark"] .cc-title em { color: #f2c94c !important; }
+.cc-lead { color: var(--muted) !important; }
+.cc-btn-primary, .cc-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  gap: .5rem;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(20,65,112,.12), inset 0 1px 0 rgba(255,255,255,.28);
+  transition: transform .35s var(--motion-spring), box-shadow .35s ease, background .35s ease, color .35s ease;
+}
+.cc-btn-primary { background: var(--primary) !important; color: var(--primary-fg) !important; }
+.cc-btn-ghost { background: var(--glass-highlight) !important; border-color: var(--border) !important; color: var(--fg) !important; }
+.cc-btn-primary:hover, .cc-btn-ghost:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 28px rgba(20,65,112,.18), inset 0 1px 0 rgba(255,255,255,.42);
+}
+.cc-tile {
+  min-width: 0;
+  color: var(--fg) !important;
+  background: var(--glass-surface) !important;
+  border: 1px solid var(--glass-edge) !important;
+  box-shadow: 0 8px 24px rgba(20,54,91,.06), inset 0 1px 0 var(--glass-highlight);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  transition: transform .38s var(--motion-spring), box-shadow .38s ease, border-color .3s ease, background .3s ease;
+}
+.cc-tile:hover {
+  transform: translateY(-5px) scale(1.012);
+  box-shadow: 0 18px 36px rgba(20,54,91,.13), inset 0 1px 0 var(--glass-highlight);
+}
+.cc-tile-ico { color: var(--primary) !important; background: var(--glass-highlight) !important; border: 1px solid var(--border); }
+.cc-tile-lbl { color: var(--muted) !important; }
+.cc-tile-val { color: var(--fg) !important; overflow-wrap: anywhere; }
+[data-theme="dark"] .cc-tile-val { color: var(--fg) !important; }
+.contact-form {
+  background: var(--glass-surface) !important;
+  border: 1px solid var(--glass-edge) !important;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+}
+.contact-form input, .contact-form select, .contact-form textarea {
+  box-shadow: inset 4px 4px 10px rgba(28,61,95,.055), inset -4px -4px 10px rgba(255,255,255,.72);
+}
+[data-theme="dark"] .contact-form input,
+[data-theme="dark"] .contact-form select,
+[data-theme="dark"] .contact-form textarea {
+  box-shadow: inset 4px 4px 12px rgba(0,0,0,.2), inset -2px -2px 8px rgba(255,255,255,.025);
+}
+.floating-card, .stack-panel, .cm-case-item, .tool, .stat, .contact-form {
+  border-color: var(--glass-edge);
+}
+.floating-card, .stack-panel, .cm-case-item, .contact-form {
+  box-shadow: var(--glass-shadow);
+}
+.btn-primary, .btn-outline, .btn-accent, .btn-dark, .theme-toggle, .menu-btn {
+  box-shadow: 0 7px 18px rgba(20,54,91,.10), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn-primary:active, .btn-outline:active, .btn-accent:active, .btn-dark:active, .theme-toggle:active {
+  transform: translateY(1px) scale(.985);
+}
+.motion-ready .reveal {
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.motion-ready .reveal-from-left { transform: translate3d(-34px,18px,0); }
+.motion-ready .reveal-from-right { transform: translate3d(34px,18px,0); }
+.motion-ready .reveal-from-left.in-view,
+.motion-ready .reveal-from-right.in-view { transform: translate3d(0,0,0); }
+.section-head .badge, .badge { box-shadow: 0 6px 18px rgba(20,54,91,.09), inset 0 1px 0 rgba(255,255,255,.3); }
+.proj-card, .evidence-card, .svc-card, .skill-cat, .dl-card, .t-card {
+  transform-style: preserve-3d;
+}
+@media (hover:hover) and (pointer:fine) {
+  .proj-card:hover, .evidence-card:hover, .svc-card:hover, .skill-cat:hover, .dl-card:hover {
+    transform: translateY(-7px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready .reveal,
+  .motion-ready .reveal-from-left,
+  .motion-ready .reveal-from-right {
+    transition-delay: 0ms !important;
+    transform: none !important;
+  }
+}

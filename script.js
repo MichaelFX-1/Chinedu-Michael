@@ -481,7 +481,7 @@ if ("IntersectionObserver" in window) {
     const activeLink = sectionNavLinks.find(link => link.hash === `#${visible.target.id}`);
     if (activeLink) moveNavIndicator(activeLink);
   }, { rootMargin: "-24% 0px -58% 0px", threshold: [0, .15, .35, .6] });
-  ["work","about","skills","experience"].forEach(id => {
+  ["work","about","skills","experience","downloads","contact"].forEach(id => {
     const section = document.getElementById(id);
     if (section) sectionObserver.observe(section);
   });

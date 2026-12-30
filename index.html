@@ -47,10 +47,10 @@
       <a class="nav-section-link" href="#about">About</a>
       <a class="nav-section-link" href="#skills">Skills</a>
       <a class="nav-section-link" href="#experience">Experience</a>
-      <a class="nav-section-link" href="#contact">Contact</a>
       <a class="nav-section-link" href="#downloads">Portfolio</a>
+      <a class="nav-section-link" href="#contact">Contact</a>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
-      <a href="#contact" class="btn-dark">Let's Talk</a>
+      <a href="#contact" class="btn-dark nav-cta">Let's Talk</a>
     </div>
     <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
   </div>
@@ -63,12 +63,13 @@
   <div class="container grid-2 reveal">
    <div class="hero-visual">
   <div class="profile-stage">
-    <!-- Scrolling horizontal scan line -->
-    <div class="scan-line"></div>
     <div class="profile-glow"></div>
     <div class="floating-card profile-frame">
       <span class="badge badge-accent profile-badge">Profile</span>
-      <img src="/chinedu-michael-portfolio/assets/profile-photo.jpg" alt="Chinedu Michael — Web Developer">
+      <div class="profile-photo-wrap">
+        <img src="/chinedu-michael-portfolio/assets/profile-photo.jpg" alt="Chinedu Michael — Web Developer">
+        <span class="scan-line" aria-hidden="true"></span>
+      </div>
     </div>
     <div class="floating-card web3-badge"><span class="big">&lt;/&gt;</span><small>Frontend / UI</small></div>
     <div class="floating-card code-float"><span>const</span> interface = <strong>build()</strong></div>

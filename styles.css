@@ -1585,3 +1585,58 @@ h1, h2, h3, h4 { letter-spacing: -.025em; }
   .nav-links > a.nav-section-link { width: 100%; justify-content: flex-start; }
   .nav-indicator { display: none; }
 }
+
+
+/* Navigation call-to-action: high contrast in both themes. */
+.nav-links > a.nav-cta,
+.nav-links > a.nav-cta:visited {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 42px; padding: .68rem 1.25rem; margin-left: .35rem;
+  border-radius: 999px; background: #102d59; color: #fff !important;
+  border: 1px solid hsl(215 65% 35% / .45);
+  box-shadow: 0 8px 22px -10px hsl(215 80% 25% / .65), inset 0 1px 0 hsl(0 0% 100% / .22);
+  font-weight: 800; letter-spacing: .01em;
+  transition: transform .28s ease, background .28s ease, box-shadow .28s ease;
+}
+.nav-links > a.nav-cta:hover {
+  color: #fff !important; background: #1b4278; transform: translateY(-2px);
+  box-shadow: 0 12px 28px -10px hsl(215 80% 25% / .72), inset 0 1px 0 hsl(0 0% 100% / .3);
+}
+[data-theme="dark"] .nav-links > a.nav-cta,
+[data-theme="dark"] .nav-links > a.nav-cta:visited {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff !important;
+  border-color: hsl(215 100% 82% / .3);
+  box-shadow: 0 8px 26px -8px hsl(220 95% 55% / .58), inset 0 1px 0 hsl(0 0% 100% / .28);
+}
+[data-theme="dark"] .nav-links > a.nav-cta:hover {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+/* The scan beam is positioned against the portrait itself, not the full hero. */
+.profile-photo-wrap {
+  position: relative; width: 100%; overflow: hidden; isolation: isolate;
+  border-radius: .7rem; line-height: 0;
+}
+.profile-frame .profile-photo-wrap img {
+  display: block; width: 100%; aspect-ratio: 4 / 5;
+  object-fit: cover; object-position: top; border-radius: inherit;
+}
+.profile-photo-wrap .scan-line {
+  position: absolute; z-index: 3; left: -8%; top: 0; width: 116%; height: 3px;
+  opacity: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #facc15 18%, #fff9d6 50%, #facc15 82%, transparent);
+  box-shadow: 0 0 8px #facc15, 0 0 20px hsl(48 100% 60% / .9), 0 0 38px hsl(48 100% 60% / .48);
+  animation: portraitScan 3.8s cubic-bezier(.45,0,.55,1) infinite;
+}
+@keyframes portraitScan {
+  0% { top: 0%; opacity: 0; }
+  8% { opacity: .95; }
+  48% { top: 100%; opacity: .9; }
+  56%, 100% { top: 100%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-photo-wrap .scan-line { animation: none; top: 50%; opacity: .85; }
+}
+@media (max-width: 860px) {
+  .nav-links > a.nav-cta { margin: .35rem 0 0; width: 100%; justify-content: center; }
+}

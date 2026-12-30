@@ -427,7 +427,7 @@ document.getElementById("downloadsGrid").innerHTML = downloads.map(dlCard).join(
 
 /* =================== Behavior =================== */
 const root = document.documentElement;
-const stored = localStorage.getItem("theme") || "light";
+const stored = localStorage.getItem("theme") || "dark";
 root.setAttribute("data-theme", stored);
 document.getElementById("themeToggle").textContent = stored === "dark" ? "☀️" : "🌙";
 function applyTheme(nextTheme) {

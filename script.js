@@ -461,28 +461,33 @@ document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click"
 const sectionNavLinks = [...document.querySelectorAll("#navLinks .nav-section-link")];
 const navIndicator = document.querySelector("#navLinks .nav-indicator");
 function moveNavIndicator(link) {
-  if (!link || !navIndicator || window.matchMedia("(max-width: 860px)").matches) return;
-  navIndicator.style.width = `${link.offsetWidth}px`;
-  navIndicator.style.transform = `translate(${link.offsetLeft}px, -50%)`;
+  if (!link) return;
   sectionNavLinks.forEach(item => {
     const active = item === link;
     item.classList.toggle("is-active", active);
     if (active) item.setAttribute("aria-current", "location");
     else item.removeAttribute("aria-current");
   });
+  if (!navIndicator || window.matchMedia("(max-width: 860px)").matches) return;
+  navIndicator.style.width = `${link.offsetWidth}px`;
+  navIndicator.style.transform = `translate(${link.offsetLeft}px, -50%)`;
 }
 sectionNavLinks.forEach(link => link.addEventListener("click", () => moveNavIndicator(link)));
-const sectionObserver = new IntersectionObserver(entries => {
-  const visible = entries.filter(entry => entry.isIntersecting)
-    .sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
-  if (!visible) return;
-  const activeLink = sectionNavLinks.find(link => link.hash === `#${visible.target.id}`);
-  if (activeLink) moveNavIndicator(activeLink);
-}, { rootMargin: "-24% 0px -58% 0px", threshold: [0, .15, .35, .6] });
-["work","about","skills","experience"].forEach(id => {
-  const section = document.getElementById(id);
-  if (section) sectionObserver.observe(section);
-});
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting)
+      .sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+    if (!visible) return;
+    const activeLink = sectionNavLinks.find(link => link.hash === `#${visible.target.id}`);
+    if (activeLink) moveNavIndicator(activeLink);
+  }, { rootMargin: "-24% 0px -58% 0px", threshold: [0, .15, .35, .6] });
+  ["work","about","skills","experience"].forEach(id => {
+    const section = document.getElementById(id);
+    if (section) sectionObserver.observe(section);
+  });
+} else {
+  moveNavIndicator(sectionNavLinks[0]);
+}
 window.addEventListener("resize", () => {
   const active = sectionNavLinks.find(link => link.classList.contains("is-active")) || sectionNavLinks[0];
   if (active) moveNavIndicator(active);

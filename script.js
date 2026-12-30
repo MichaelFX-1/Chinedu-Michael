@@ -110,31 +110,7 @@ const skillCategories = [
 }
 ];
 
-const devTools = [
-  ["HTML5", "🌐"],
-  ["CSS3", "🎨"],
-  ["JavaScript", "🟨"],
-  ["TypeScript", "🔷"],
-  ["React", "⚛️"],
-  ["DOM APIs", "🌳"],
-  ["Responsive UI", "📱"],
-  ["Flexbox", "🧩"],
-  ["CSS Grid", "▦"],
-  ["Tailwind CSS", "🌬️"],
-  ["REST APIs", "🔌"],
-  ["Accessibility", "♿"]
-];
 
-const platformTools = [
-  ["Git", "🔧"],
-  ["GitHub", "🐙"],
-  ["VS Code", "💻"],
-  ["Chrome DevTools", "🔍"],
-  ["Figma", "🎨"],
-  ["Netlify", "🚀"],
-  ["Frontend Testing", "🧪"],
-  ["API Tools", "🔌"]
-];
 
 /* Orbit + bar visualization data (NEW — complements the existing tool grids) */
 /* Experience now uses the same project-card template (cover + code snippet)
@@ -354,10 +330,24 @@ if(cmRoot){
 
 
 const downloads = [
-  { title:"Frontend Developer Portfolio", description:"Full portfolio document showcasing projects, deployed websites, and technical work samples.", icon:"📁", file:"/chinedu-michael-portfolio/downloads/Chinedu Michael Portfolio.pdf", color:"hsl(210 70% 55% / .1)", border:"hsl(210 70% 55% / .3)" },
-  { title:"Frontend Developer CV", description:"HTML, CSS, JavaScript and responsive web development experience at a glance.", icon:"💻", file:"/chinedu-michael-portfolio/downloads/Chinedu Michael C.V (1).pdf" , color:"hsl(45 90% 60% / .2)", border:"hsl(45 90% 60% / .4)" },
-  { title:"General CV", description:"Complete professional background covering all skills, projects, and engagements.", icon:"📄", file:"/chinedu-michael-portfolio/downloads/Chinedu Michael C.V (1).pdf", color:"hsl(45 80% 92%)", border:"hsl(45 80% 92%)" },
-  { title:"Project Highlights", description:"Curated snapshot of deployed projects with live links and GitHub repositories.", icon:"⚡", file:"/chinedu-michael-portfolio/downloads/Chinedu Michael Portfolio.pdf", color:"hsl(210 70% 55% / .1)", border:"hsl(210 70% 55% / .3)" },
+  {
+    title:"Frontend Developer Portfolio",
+    eyebrow:"SELECTED WORK · PDF",
+    description:"A focused presentation of deployed websites, interactive applications, project decisions and practical frontend work.",
+    icon:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5.5h16l8 8v29H12a4 4 0 0 1-4-4v-29a4 4 0 0 1 4-4Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M28 5.5v9h8M15 23h17M15 29h17M15 35h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m5 16 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    action:"Explore the portfolio document",
+    file:"/chinedu-michael-portfolio/downloads/Chinedu Michael Portfolio.pdf",
+    kind:"portfolio"
+  },
+  {
+    title:"Frontend Developer CV",
+    eyebrow:"PROFESSIONAL PROFILE · PDF",
+    description:"A concise recruiter-ready overview of frontend capabilities, relevant experience, technical strengths and professional direction.",
+    icon:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="19" cy="19" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.5 31c1.5-4.2 4-6.2 6.5-6.2s5 2 6.5 6.2M29 17h6M29 23h6M29 29h6M13 36h22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    action:"View the professional CV",
+    file:"/chinedu-michael-portfolio/downloads/Chinedu Michael C.V (1).pdf",
+    kind:"cv"
+  }
 ];
 
 /* =================== Renderers =================== */
@@ -420,18 +410,18 @@ function skillCatCard(c) {
     ${c.skills.map(([n,l])=>`<div class="skill-row" style="--w:${l}%"><div class="top"><span>${esc(n)}</span><span>${l}%</span></div><div class="bar"><div class="fill"></div></div></div>`).join("")}
   </div>`;
 }
-function dlCard(d) {
-  return `<a class="floating-card dl-card" href="${d.file}" download style="background:${d.color};border-color:${d.border}">
+function dlCard(d, index) {
+  return `<a class="floating-card dl-card dl-card--${d.kind}" href="${d.file}" download>
+    <span class="dl-index">0${index+1} / DOCUMENT</span>
     <div class="dl-ico">${d.icon}</div>
+    <span class="dl-eyebrow">${esc(d.eyebrow)}</span>
     <h3>${esc(d.title)}</h3>
-    <p class="muted" style="font-size:.9rem">${esc(d.description)}</p>
-    <div class="dl-meta">⬇ Download PDF</div>
+    <p>${esc(d.description)}</p>
+    <span class="dl-meta"><span>${esc(d.action)}</span><span class="dl-arrow" aria-hidden="true">↗</span></span>
   </a>`;
 }
 document.getElementById("devProjects").innerHTML = devProjects.map((p, i) => projCard(p, { featured: i === 0 })).join("");
 document.getElementById("skillsGrid").innerHTML = skillCategories.map(skillCatCard).join("");
-document.getElementById("devTools").innerHTML = devTools.map(([n,i])=>`<div class="tool"><span>${i}</span><span>${esc(n)}</span></div>`).join("");
-document.getElementById("platformTools").innerHTML = platformTools.map(([n,i])=>`<div class="tool"><span>${i}</span><span>${esc(n)}</span></div>`).join("");
 document.getElementById("experienceGrid").innerHTML = experience.map(p => projCard(p, { kind: "experience" })).join("");
 document.getElementById("downloadsGrid").innerHTML = downloads.map(dlCard).join("");
 
@@ -466,6 +456,43 @@ document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click"
   menuButton.setAttribute("aria-expanded", "false");
   menuButton.setAttribute("aria-label", "Open navigation");
 }));
+
+/* A single liquid-glass capsule follows the active section link. */
+const sectionNavLinks = [...document.querySelectorAll("#navLinks .nav-section-link")];
+const navIndicator = document.querySelector("#navLinks .nav-indicator");
+function moveNavIndicator(link) {
+  if (!link) return;
+  sectionNavLinks.forEach(item => {
+    const active = item === link;
+    item.classList.toggle("is-active", active);
+    if (active) item.setAttribute("aria-current", "location");
+    else item.removeAttribute("aria-current");
+  });
+  if (!navIndicator || window.matchMedia("(max-width: 860px)").matches) return;
+  navIndicator.style.width = `${link.offsetWidth}px`;
+  navIndicator.style.transform = `translate(${link.offsetLeft}px, -50%)`;
+}
+sectionNavLinks.forEach(link => link.addEventListener("click", () => moveNavIndicator(link)));
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting)
+      .sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+    if (!visible) return;
+    const activeLink = sectionNavLinks.find(link => link.hash === `#${visible.target.id}`);
+    if (activeLink) moveNavIndicator(activeLink);
+  }, { rootMargin: "-24% 0px -58% 0px", threshold: [0, .15, .35, .6] });
+  ["work","about","skills","experience"].forEach(id => {
+    const section = document.getElementById(id);
+    if (section) sectionObserver.observe(section);
+  });
+} else {
+  moveNavIndicator(sectionNavLinks[0]);
+}
+window.addEventListener("resize", () => {
+  const active = sectionNavLinks.find(link => link.classList.contains("is-active")) || sectionNavLinks[0];
+  if (active) moveNavIndicator(active);
+});
+requestAnimationFrame(() => moveNavIndicator(sectionNavLinks[0]));
 
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const revealSelector = [

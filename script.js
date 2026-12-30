@@ -562,6 +562,83 @@ window.addEventListener("scroll", () => {
 updateScrollUI();
 if (backToTop) backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: motionQuery.matches ? "auto" : "smooth" }));
 
+/* Accessible, theme-aware service picker: native select remains the submitted form field. */
+const projectSelect = document.querySelector(".project-type-native");
+const servicePicker = document.querySelector("[data-service-select]");
+if (projectSelect && servicePicker) {
+  const pickerButton = servicePicker.querySelector(".service-select-trigger");
+  const pickerValue = servicePicker.querySelector("[data-service-value]");
+  const pickerMenu = servicePicker.querySelector(".service-select-menu");
+  const pickerOptions = [...projectSelect.options].filter(option => option.value);
+  pickerMenu.innerHTML = pickerOptions.map((option, index) =>
+    `<button type="button" class="service-select-option" role="option" id="service-option-${index}" aria-selected="false" data-value="${esc(option.value)}">${esc(option.textContent)}</button>`
+  ).join("");
+
+  function syncServicePicker() {
+    const selected = projectSelect.selectedOptions[0];
+    pickerValue.textContent = selected && selected.value ? selected.textContent : "Select a service";
+    pickerMenu.querySelectorAll(".service-select-option").forEach(option => {
+      const active = option.dataset.value === projectSelect.value;
+      option.setAttribute("aria-selected", String(active));
+      option.classList.toggle("is-selected", active);
+    });
+  }
+  function closeServicePicker(returnFocus = false) {
+    pickerMenu.hidden = true;
+    pickerButton.setAttribute("aria-expanded", "false");
+    pickerButton.removeAttribute("aria-activedescendant");
+    if (returnFocus) pickerButton.focus();
+  }
+  function openServicePicker() {
+    pickerMenu.hidden = false;
+    pickerButton.setAttribute("aria-expanded", "true");
+    const selected = pickerMenu.querySelector('[aria-selected="true"]') || pickerMenu.querySelector(".service-select-option");
+    if (selected) {
+      pickerButton.setAttribute("aria-activedescendant", selected.id);
+      selected.scrollIntoView({ block: "nearest" });
+    }
+  }
+  pickerButton.addEventListener("click", () => {
+    if (pickerMenu.hidden) openServicePicker();
+    else closeServicePicker();
+  });
+  pickerMenu.addEventListener("click", event => {
+    const option = event.target.closest(".service-select-option");
+    if (!option) return;
+    projectSelect.value = option.dataset.value;
+    projectSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    syncServicePicker();
+    closeServicePicker(true);
+  });
+  pickerButton.addEventListener("keydown", event => {
+    const options = [...pickerMenu.querySelectorAll(".service-select-option")];
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (pickerMenu.hidden) openServicePicker();
+      const current = options.findIndex(option => option.id === pickerButton.getAttribute("aria-activedescendant"));
+      const next = event.key === "ArrowDown" ? Math.min(current + 1, options.length - 1) : Math.max(current - 1, 0);
+      if (options[next]) {
+        pickerButton.setAttribute("aria-activedescendant", options[next].id);
+        options[next].scrollIntoView({ block: "nearest" });
+      }
+    } else if (event.key === "Enter" || event.key === " ") {
+      if (!pickerMenu.hidden) {
+        event.preventDefault();
+        const active = options.find(option => option.id === pickerButton.getAttribute("aria-activedescendant"));
+        if (active) active.click();
+      } else if (event.key === "ArrowDown") openServicePicker();
+    } else if (event.key === "Escape" && !pickerMenu.hidden) {
+      event.preventDefault();
+      closeServicePicker();
+    }
+  });
+  document.addEventListener("click", event => {
+    if (!servicePicker.contains(event.target)) closeServicePicker();
+  });
+  projectSelect.addEventListener("change", syncServicePicker);
+  syncServicePicker();
+}
+
 document.getElementById("contactForm").addEventListener("submit", e => {
   e.preventDefault();
   const f = new FormData(e.target);

@@ -262,8 +262,8 @@
     <form class="floating-card contact-form reveal" id="contactForm">
       <label>Name<input type="text" name="name" required placeholder="Your name"/></label>
       <label>Email<input type="email" name="email" required placeholder="your@email.com"/></label>
-      <label>Project Type
-        <select name="project" required>
+      <label class="project-type-field">Project Type
+        <select name="project" required class="project-type-native" aria-hidden="true" tabindex="-1">
           <option value="">Select a service</option>
           <option>Frontend Development</option>
           <option>Responsive Web Design</option>
@@ -272,6 +272,12 @@
           <option>Portfolio System</option>
           <option>Static Site Deployment</option>
         </select>
+        <span class="service-select" data-service-select>
+          <button class="service-select-trigger" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="serviceOptions">
+            <span data-service-value>Select a service</span><span class="service-select-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <span class="service-select-menu" id="serviceOptions" role="listbox" aria-label="Choose a project type" hidden></span>
+        </span>
       </label>
       <label>Message<textarea name="message" rows="4" required placeholder="Tell me about your project..."></textarea></label>
       <button type="submit" class="btn-dark full">Send Message →</button>

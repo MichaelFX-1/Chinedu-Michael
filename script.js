@@ -455,19 +455,26 @@ function coverBlock(p) {
 
 function projCard(p, opts = {}) {
   const featured = opts.featured ? " proj-card--featured" : "";
+  const isLiveSite = /^https?:\/\//i.test(p.link) && String(p.link).includes(".netlify.app");
+  const isSourceLink = String(p.link || "").includes("github.com");
+  const primaryLabel = opts.kind === "experience"
+    ? "Professional link ↗"
+    : isLiveSite ? "Live site ↗" : isSourceLink ? "Source ↗" : "Project link ↗";
+  const showSecondary = p.github && p.github !== p.link;
+  const secondaryLabel = opts.kind === "experience" ? "Related profile ↗" : "GitHub ↗";
   return `<article class="floating-card proj-card proj-card--template${featured}">
     ${coverBlock(p)}
     <div class="pc-body">
       <div class="pc-meta-row">
         <div class="pc-meta">${esc(p.year)} · ${esc(p.category)}</div>
-        <a href="${p.link}" target="_blank" rel="noopener" class="pc-arrow" aria-label="Open live site for ${esc(p.title)}">↗</a>
+        <a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer" class="pc-arrow" aria-label="Open primary link for ${esc(p.title)}">↗</a>
       </div>
       <h4 class="pc-title">${esc(p.title)}</h4>
       <p class="pc-desc">${esc(p.description)}</p>
       <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
       <div class="proj-links">
-        <a href="${p.github}" target="_blank" rel="noopener" class="link-accent">⌥ GitHub</a>
-        <a href="${p.link}" target="_blank" rel="noopener" class="link-accent">🌐 Live Site ↗</a>
+        ${showSecondary ? `<a href="${esc(p.github)}" target="_blank" rel="noopener noreferrer" class="link-accent">${secondaryLabel}</a>` : ""}
+        <a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer" class="link-accent">${primaryLabel}</a>
       </div>
     </div>
   </article>`;
@@ -506,7 +513,7 @@ document.getElementById("skillsGrid").innerHTML = skillCategories.map(skillCatCa
 document.getElementById("devTools").innerHTML = devTools.map(([n,i])=>`<div class="tool"><span>${i}</span><span>${esc(n)}</span></div>`).join("");
 document.getElementById("platformTools").innerHTML = platformTools.map(([n,i])=>`<div class="tool"><span>${i}</span><span>${esc(n)}</span></div>`).join("");
 document.getElementById("servicesGrid").innerHTML = services.map(svcCard).join("");
-document.getElementById("experienceGrid").innerHTML = experience.map(projCard).join("");
+document.getElementById("experienceGrid").innerHTML = experience.map(p => projCard(p, { kind: "experience" })).join("");
 document.getElementById("downloadsGrid").innerHTML = downloads.map(dlCard).join("");
 document.getElementById("strengthsGrid").innerHTML = strengths.map(sCard).join("");
 

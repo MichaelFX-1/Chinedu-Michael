@@ -427,15 +427,28 @@ document.getElementById("downloadsGrid").innerHTML = downloads.map(dlCard).join(
 
 /* =================== Behavior =================== */
 const root = document.documentElement;
-const stored = localStorage.getItem("theme") || "dark";
+const themeToggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("theme");
+const stored = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
 root.setAttribute("data-theme", stored);
-document.getElementById("themeToggle").textContent = stored === "dark" ? "☀️" : "🌙";
+
+function syncThemeToggle(theme) {
+  const isDark = theme === "dark";
+  themeToggle.setAttribute("aria-checked", String(isDark));
+  themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+  themeToggle.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+  themeToggle.classList.toggle("is-dark", isDark);
+  themeToggle.querySelector(".theme-toggle-label").textContent = isDark ? "Dark" : "Light";
+  themeToggle.querySelector(".theme-toggle-thumb-icon").textContent = isDark ? "☾" : "☀";
+}
+syncThemeToggle(stored);
+
 function applyTheme(nextTheme) {
   root.setAttribute("data-theme", nextTheme);
   localStorage.setItem("theme", nextTheme);
-  document.getElementById("themeToggle").textContent = nextTheme === "dark" ? "☀️" : "🌙";
+  syncThemeToggle(nextTheme);
 }
-document.getElementById("themeToggle").addEventListener("click", () => {
+themeToggle.addEventListener("click", () => {
   const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
   if (typeof document.startViewTransition === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.startViewTransition(() => applyTheme(nextTheme));
@@ -446,15 +459,22 @@ document.getElementById("themeToggle").addEventListener("click", () => {
 
 const menuButton = document.getElementById("menuBtn");
 const navigationLinks = document.getElementById("navLinks");
+function setMobileMenu(open) {
+  navigationLinks.classList.toggle("open", open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  menuButton.textContent = open ? "×" : "☰";
+}
 menuButton.addEventListener("click", () => {
-  const isOpen = navigationLinks.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+  setMobileMenu(!navigationLinks.classList.contains("open"));
+});
+document.addEventListener("click", event => {
+  if (!navigationLinks.contains(event.target) && !menuButton.contains(event.target)) {
+    setMobileMenu(false);
+  }
 });
 document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click", () => {
-  navigationLinks.classList.remove("open");
-  menuButton.setAttribute("aria-expanded", "false");
-  menuButton.setAttribute("aria-label", "Open navigation");
+  setMobileMenu(false);
 }));
 
 /* A single liquid-glass capsule follows the active section link. */

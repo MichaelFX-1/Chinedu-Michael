@@ -2097,3 +2097,142 @@ h1, h2, h3, h4 { letter-spacing: -.025em; }
     opacity:1 !important;
   }
 }
+
+
+/* =========================================================
+   DECEMBER 31 — definitive contact, navigation, picker & scan fixes
+   ========================================================= */
+
+/* Dark mode must render the contact feature card as a dark surface too. */
+[data-theme="dark"] .contact-card {
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(67,139,205,.18),transparent 48%),
+    radial-gradient(ellipse at 100% 100%,rgba(242,201,76,.08),transparent 44%),
+    #101e30 !important;
+  color:#edf4fc !important;
+  border:1px solid rgba(164,194,225,.2) !important;
+  box-shadow:0 26px 64px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+[data-theme="dark"] .contact-card::before {
+  background-image:linear-gradient(rgba(210,230,250,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(210,230,250,.055) 1px,transparent 1px) !important;
+  opacity:.8 !important;
+}
+[data-theme="dark"] .contact-card .cc-title,
+[data-theme="dark"] .contact-card .cc-title em {
+  color:#f3f7fc !important;
+  -webkit-text-fill-color:#f3f7fc !important;
+}
+[data-theme="dark"] .contact-card .cc-title em { color:#f2c94c !important; -webkit-text-fill-color:#f2c94c !important; }
+[data-theme="dark"] .contact-card .cc-lead { color:#c3d1e0 !important; }
+[data-theme="dark"] .contact-card .cc-status { color:#a9d2fa !important; background:rgba(121,177,230,.12) !important; border-color:rgba(164,194,225,.2) !important; }
+[data-theme="dark"] .contact-card .cc-btn-primary { color:#102a4c !important; background:#fff !important; }
+[data-theme="dark"] .contact-card .cc-btn-ghost { color:#d9eaff !important; background:rgba(255,255,255,.07) !important; border-color:rgba(190,215,240,.2) !important; }
+[data-theme="dark"] .contact-card .cc-tile { color:#edf4fc !important; background:rgba(255,255,255,.055) !important; border-color:rgba(190,215,240,.16) !important; }
+[data-theme="dark"] .contact-card .cc-tile-lbl { color:#a9bfd5 !important; }
+[data-theme="dark"] .contact-card .cc-tile-val { color:#edf4fc !important; }
+[data-theme="dark"] .contact-card .cc-tile-ico { color:#c5e1ff !important; background:rgba(121,177,230,.14) !important; }
+[data-theme="dark"] .contact-card .cc-tile-arrow { color:#a9d2fa !important; }
+
+/* Navigation CTA: white capsule, deep site-navy text, in both themes. */
+#navLinks > a.nav-cta,
+#navLinks > a.nav-cta:hover,
+#navLinks > a.nav-cta:focus,
+#navLinks > a.nav-cta:active {
+  background:#fff !important;
+  color:#102a4c !important;
+  -webkit-text-fill-color:#102a4c !important;
+  border:1px solid rgba(16,42,76,.12) !important;
+  box-shadow:0 5px 16px rgba(16,42,76,.12),inset 0 1px 0 rgba(255,255,255,.95) !important;
+  opacity:1 !important;
+}
+#navLinks > a.nav-cta::before,
+#navLinks > a.nav-cta::after { display:none !important; }
+
+/* The theme switch is icon-only: no adjacent Dark/Light text label. */
+.theme-toggle-label { display:none !important; }
+.theme-toggle { gap:0 !important; }
+
+/* Keep the service picker above the form and adjacent sections.
+   An opaque panel, defined edge and deep shadow make it read as its own layer. */
+.contact-form {
+  position:relative !important;
+  z-index:8 !important;
+  overflow:visible !important;
+}
+.contact-form::before { pointer-events:none !important; }
+.project-type-field { position:relative !important; z-index:12 !important; }
+.project-type-field:has(.service-select-trigger[aria-expanded="true"]) { z-index:100 !important; }
+.service-select { position:relative !important; z-index:20 !important; }
+.service-select-menu {
+  z-index:1000 !important;
+  top:calc(100% + .7rem) !important;
+  padding:.65rem !important;
+  gap:.35rem !important;
+  max-height:min(300px,42vh) !important;
+  border:1px solid rgba(91,153,214,.52) !important;
+  border-radius:1.05rem !important;
+  background:#fff !important;
+  box-shadow:0 26px 65px rgba(7,25,48,.28),0 0 0 1px rgba(255,255,255,.82),inset 0 1px 0 #fff !important;
+  backdrop-filter:blur(24px) saturate(175%) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(175%) !important;
+}
+.service-select-option {
+  min-height:47px !important;
+  padding:.75rem .95rem !important;
+  border-radius:.72rem !important;
+  color:#173657 !important;
+  font-weight:600 !important;
+}
+.service-select-option:hover,
+.service-select-option:focus-visible,
+.service-select-option.is-selected {
+  background:#e7f1fc !important;
+  color:#174f91 !important;
+}
+[data-theme="dark"] .service-select-menu {
+  background:#0e1d30 !important;
+  border:1px solid rgba(117,177,233,.58) !important;
+  box-shadow:0 28px 70px rgba(0,0,0,.68),0 0 0 1px rgba(160,205,245,.12),inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+[data-theme="dark"] .service-select-option { color:#eaf3fc !important; }
+[data-theme="dark"] .service-select-option:hover,
+[data-theme="dark"] .service-select-option:focus-visible,
+[data-theme="dark"] .service-select-option.is-selected {
+  background:rgba(105,166,226,.2) !important;
+  color:#b8dcff !important;
+}
+
+/* Independent scanner beam attached to the actual portrait viewport.
+   This pseudo-element avoids legacy .scan-line display rules entirely. */
+.profile-photo-wrap {
+  position:relative !important;
+  isolation:isolate !important;
+  overflow:hidden !important;
+}
+.profile-photo-wrap::after {
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  z-index:50 !important;
+  pointer-events:none !important;
+  left:0 !important;
+  right:0 !important;
+  top:0 !important;
+  height:5px !important;
+  opacity:1 !important;
+  border-radius:50% !important;
+  background:linear-gradient(90deg,rgba(255,190,0,.2) 0%,#ffd43b 16%,#fffbd7 50%,#ffd43b 84%,rgba(255,190,0,.2) 100%) !important;
+  box-shadow:0 0 7px 2px rgba(255,222,75,.98),0 0 18px 6px rgba(255,205,38,.82),0 0 34px 10px rgba(255,190,0,.42) !important;
+  animation:portraitViewportSweep 3.1s linear infinite !important;
+}
+@keyframes portraitViewportSweep {
+  0% { top:-6px; opacity:0; }
+  7% { opacity:1; }
+  93% { top:calc(100% - 5px); opacity:1; }
+  100% { top:calc(100% - 5px); opacity:0; }
+}
+.profile-photo-wrap img { position:relative !important; z-index:1 !important; }
+.profile-photo-wrap .scan-line { display:none !important; }
+@media (prefers-reduced-motion:reduce) {
+  .profile-photo-wrap::after { animation-duration:3.1s !important; animation-iteration-count:infinite !important; }
+}

@@ -438,7 +438,6 @@ function syncThemeToggle(theme) {
   themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
   themeToggle.title = isDark ? "Switch to light mode" : "Switch to dark mode";
   themeToggle.classList.toggle("is-dark", isDark);
-  themeToggle.querySelector(".theme-toggle-label").textContent = isDark ? "Dark" : "Light";
   themeToggle.querySelector(".theme-toggle-thumb-icon").textContent = isDark ? "☾" : "☀";
 }
 syncThemeToggle(stored);

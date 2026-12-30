@@ -42,10 +42,11 @@
   <div class="container nav-inner">
     <a href="#" class="logo">Chinedu<span class="dot">.</span></a>
     <div class="nav-links" id="navLinks">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
+      <span class="nav-indicator" aria-hidden="true"></span>
+      <a class="nav-section-link" href="#work">Work</a>
+      <a class="nav-section-link" href="#about">About</a>
+      <a class="nav-section-link" href="#skills">Skills</a>
+      <a class="nav-section-link" href="#experience">Experience</a>
       <a href="#contact">Contact</a>
       <a href="/chinedu-michael-portfolio/downloads/Chinedu Michael Portfolio.pdf" download class="link-accent">⬇ Portfolio</a>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
@@ -185,10 +186,6 @@
       <p class="muted">Frontend engineering, responsive UI development, and modern web deployment workflows.</p>
     </div>
     <div class="cards-grid grid-2-col" id="skillsGrid"></div>
-    <h3 class="center mt-4 display">Tech Stack</h3>
-    <div class="tools" id="devTools"></div>
-    <h3 class="center mt-4 display">Tools & Platforms</h3>
-    <div class="tools" id="platformTools"></div>
   </div>
 </section>
 
@@ -212,7 +209,7 @@
       <h2 class="display">CV & <em class="grad">Portfolio</em></h2>
       <p class="muted">Download my professional documents to learn more about my skills, projects, and experience.</p>
     </div>
-    <div class="cards-grid grid-2-col" id="downloadsGrid"></div>
+    <div class="cards-grid downloads-grid" id="downloadsGrid"></div>
   </div>
 </section>
 

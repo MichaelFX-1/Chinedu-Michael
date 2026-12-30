@@ -517,29 +517,6 @@ document.getElementById("experienceGrid").innerHTML = experience.map(p => projCa
 document.getElementById("downloadsGrid").innerHTML = downloads.map(dlCard).join("");
 document.getElementById("strengthsGrid").innerHTML = strengths.map(sCard).join("");
 
-/* Orbit + bars (NEW — does NOT replace existing tool grids) */
-(function buildEcosystem(){
-  const orbit = document.getElementById("orbitRing");
-  const bars  = document.getElementById("ecoBars");
-  if (!orbit || !bars) return;
-  const n = ecosystem.length;
-  orbit.innerHTML = ecosystem.map((t, i) => {
-    const angle = (i / n) * 360;
-    return `<div class="orb-node" style="--a:${angle}deg;--tone:${t.tone}">
-      <span>${esc(t.name)}</span>
-    </div>`;
-  }).join("");
-  bars.innerHTML = ecosystem.map(t => `
-    <div class="eco-row">
-      <div class="eco-head">
-        <span class="eco-code" style="background:${t.tone}1f;color:${t.tone}">${esc(t.code)}</span>
-        <span class="eco-name">${esc(t.name)}</span>
-        <span class="eco-pct">${t.pct}%</span>
-      </div>
-      <div class="eco-bar"><div class="eco-fill" style="--w:${t.pct}%;background:${t.tone}"></div></div>
-    </div>`).join("");
-})();
-
 /* =================== Behavior =================== */
 const root = document.documentElement;
 const stored = localStorage.getItem("theme") || "light";
@@ -566,9 +543,15 @@ document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click"
 }));
 
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-const revealTargets = document.querySelectorAll(".reveal, .skill-row, .floating-card, .stat, .tool, .eco-row");
-revealTargets.forEach(el => {
+const revealTargets = document.querySelectorAll(".reveal, .skill-row, .floating-card, .stat, .tool");
+revealTargets.forEach((el, index) => {
   if (!el.classList.contains("reveal")) el.classList.add("reveal");
+  if (!el.closest(".contact-card") && !el.matches(".contact-form")) {
+    el.style.setProperty("--reveal-delay", `${Math.min(index % 5, 4) * 75}ms`);
+    if (el.matches(".evidence-card, .svc-card, .tool, .skill-cat")) {
+      el.classList.add(index % 2 ? "reveal-from-right" : "reveal-from-left");
+    }
+  }
 });
 if (!motionQuery.matches && "IntersectionObserver" in window) {
   document.documentElement.classList.add("motion-ready");

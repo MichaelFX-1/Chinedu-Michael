@@ -137,65 +137,6 @@ const platformTools = [
 ];
 
 /* Orbit + bar visualization data (NEW — complements the existing tool grids) */
-const ecosystem = [
-  { code: "HT", name: "HTML5", pct: 100, tone: "#ef4444" },
-  { code: "CS", name: "CSS3", pct: 100, tone: "#3b82f6" },
-  { code: "JS", name: "JavaScript (ES6+)", pct: 100, tone: "#eab308" },
-  { code: "TS", name: "TypeScript", pct: 100, tone: "#3178c6" },
-  { code: "Rx", name: "React", pct: 100, tone: "#61dafb" },
-  { code: "TW", name: "Tailwind CSS", pct: 100, tone: "#06b6d4" },
-  { code: "RT", name: "Redux Toolkit", pct: 100, tone: "#764abc" },
-  { code: "AP", name: "REST API Integration", pct: 100, tone: "#10b981" },
-  { code: "Gi", name: "Git / GitHub", pct: 100, tone: "#f97316" },
-  { code: "VD", name: "Vercel / Netlify", pct: 100, tone: "#0f172a" },
-  { code: "CD", name: "Chrome DevTools", pct: 100, tone: "#4285f4" },
-  { code: "Fg", name: "Figma", pct: 100, tone: "#f24e1e" }
-];
-
-const services = [
-  {
-    icon: "💻",
-    title: "Frontend Development",
-    description: "Build responsive, accessible, and production-ready websites and web applications using HTML5, CSS3, JavaScript, TypeScript, React, and modern frontend development practices.",
-    color: "hsl(210 70% 55% / .15)"
-  },
-  
-  {
-    icon: "📱",
-    title: "Responsive Web Development",
-    description: "Develop mobile-first interfaces that provide consistent, usable experiences across phones, tablets, and desktops with responsive layouts, Flexbox, CSS Grid, and cross-browser compatibility.",
-    color: "hsl(45 90% 60% / .4)"
-  },
-  
-  {
-    icon: "🛒",
-    title: "E-commerce Interfaces",
-    description: "Create professional product and storefront experiences that make product discovery, navigation, and customer interaction clear, intuitive, and effective across devices.",
-    color: "hsl(210 30% 95%)"
-  },
-  
-  {
-    icon: "🌐",
-    title: "Business Websites",
-    description: "Build professional websites that translate business requirements into clear digital experiences, helping companies communicate their value, showcase services, and connect with customers.",
-    color: "hsl(210 70% 55% / .15)"
-  },
-  
-  {
-    icon: "🔌",
-    title: "API & Frontend Integration",
-    description: "Connect frontend interfaces with REST APIs and external services to create dynamic web experiences, handle application data, and support real-world product requirements.",
-    color: "hsl(45 90% 60% / .4)"
-  },
-  
-  {
-    icon: "🧱",
-    title: "UI Implementation & Optimization",
-    description: "Turn Figma designs, product requirements, and existing interfaces into responsive frontend experiences while improving usability, accessibility, consistency, debugging, and performance.",
-    color: "hsl(210 30% 95%)"
-  }
-];
-
 /* Experience now uses the same project-card template (cover + code snippet)
    so the "Companies I'm working with" section visually matches the brief. */
 const experience = [
@@ -419,13 +360,6 @@ const downloads = [
   { title:"Project Highlights", description:"Curated snapshot of deployed projects with live links and GitHub repositories.", icon:"⚡", file:"/chinedu-michael-portfolio/downloads/Chinedu Michael Portfolio.pdf", color:"hsl(210 70% 55% / .1)", border:"hsl(210 70% 55% / .3)" },
 ];
 
-const strengths = [
-  { name:"Clean & Efficient Code", role:"Semantic HTML, modular CSS, and readable JavaScript built to scale.", avatar:"🧹" },
-  { name:"Responsive UI Expertise", role:"Mobile-first layouts that feel right on every screen size and orientation.", avatar:"📱" },
-  { name:"Strong Project Execution", role:"From concept to deployed URL — I ship complete, working products.", avatar:"🚀" },
-  { name:"User-Centered Design Approach", role:"Interfaces designed around real user needs, clarity, and conversion.", avatar:"🎯" },
-];
-
 /* =================== Renderers =================== */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -486,13 +420,6 @@ function skillCatCard(c) {
     ${c.skills.map(([n,l])=>`<div class="skill-row" style="--w:${l}%"><div class="top"><span>${esc(n)}</span><span>${l}%</span></div><div class="bar"><div class="fill"></div></div></div>`).join("")}
   </div>`;
 }
-function svcCard(s) {
-  return `<div class="floating-card svc-card">
-    <div class="svc-ico" style="background:${s.color}">${s.icon}</div>
-    <h3>${esc(s.title)}</h3>
-    <p class="muted" style="font-size:.9rem">${esc(s.description)}</p>
-  </div>`;
-}
 function dlCard(d) {
   return `<a class="floating-card dl-card" href="${d.file}" download style="background:${d.color};border-color:${d.border}">
     <div class="dl-ico">${d.icon}</div>
@@ -501,55 +428,30 @@ function dlCard(d) {
     <div class="dl-meta">⬇ Download PDF</div>
   </a>`;
 }
-function sCard(t) {
-  return `<div class="floating-card t-card">
-    <div class="t-quote">★</div>
-    <div class="t-author"><div class="t-avatar">${t.avatar}</div><div><div class="t-name">${esc(t.name)}</div><div class="t-role">${esc(t.role)}</div></div></div>
-  </div>`;
-}
-
 document.getElementById("devProjects").innerHTML = devProjects.map((p, i) => projCard(p, { featured: i === 0 })).join("");
 document.getElementById("skillsGrid").innerHTML = skillCategories.map(skillCatCard).join("");
 document.getElementById("devTools").innerHTML = devTools.map(([n,i])=>`<div class="tool"><span>${i}</span><span>${esc(n)}</span></div>`).join("");
 document.getElementById("platformTools").innerHTML = platformTools.map(([n,i])=>`<div class="tool"><span>${i}</span><span>${esc(n)}</span></div>`).join("");
-document.getElementById("servicesGrid").innerHTML = services.map(svcCard).join("");
 document.getElementById("experienceGrid").innerHTML = experience.map(p => projCard(p, { kind: "experience" })).join("");
 document.getElementById("downloadsGrid").innerHTML = downloads.map(dlCard).join("");
-document.getElementById("strengthsGrid").innerHTML = strengths.map(sCard).join("");
-
-/* Orbit + bars (NEW — does NOT replace existing tool grids) */
-(function buildEcosystem(){
-  const orbit = document.getElementById("orbitRing");
-  const bars  = document.getElementById("ecoBars");
-  if (!orbit || !bars) return;
-  const n = ecosystem.length;
-  orbit.innerHTML = ecosystem.map((t, i) => {
-    const angle = (i / n) * 360;
-    return `<div class="orb-node" style="--a:${angle}deg;--tone:${t.tone}">
-      <span>${esc(t.name)}</span>
-    </div>`;
-  }).join("");
-  bars.innerHTML = ecosystem.map(t => `
-    <div class="eco-row">
-      <div class="eco-head">
-        <span class="eco-code" style="background:${t.tone}1f;color:${t.tone}">${esc(t.code)}</span>
-        <span class="eco-name">${esc(t.name)}</span>
-        <span class="eco-pct">${t.pct}%</span>
-      </div>
-      <div class="eco-bar"><div class="eco-fill" style="--w:${t.pct}%;background:${t.tone}"></div></div>
-    </div>`).join("");
-})();
 
 /* =================== Behavior =================== */
 const root = document.documentElement;
 const stored = localStorage.getItem("theme") || "light";
 root.setAttribute("data-theme", stored);
 document.getElementById("themeToggle").textContent = stored === "dark" ? "☀️" : "🌙";
+function applyTheme(nextTheme) {
+  root.setAttribute("data-theme", nextTheme);
+  localStorage.setItem("theme", nextTheme);
+  document.getElementById("themeToggle").textContent = nextTheme === "dark" ? "☀️" : "🌙";
+}
 document.getElementById("themeToggle").addEventListener("click", () => {
-  const cur = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  root.setAttribute("data-theme", cur);
-  localStorage.setItem("theme", cur);
-  document.getElementById("themeToggle").textContent = cur === "dark" ? "☀️" : "🌙";
+  const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  if (typeof document.startViewTransition === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.startViewTransition(() => applyTheme(nextTheme));
+  } else {
+    applyTheme(nextTheme);
+  }
 });
 
 const menuButton = document.getElementById("menuBtn");
@@ -566,16 +468,30 @@ document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click"
 }));
 
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-const revealTargets = document.querySelectorAll(".reveal, .skill-row, .floating-card, .stat, .tool, .eco-row");
-revealTargets.forEach(el => {
-  if (!el.classList.contains("reveal")) el.classList.add("reveal");
+const revealSelector = [
+  ".reveal", ".skill-row", ".floating-card", ".stat", ".tool",
+  ".section-head", ".evidence-card", ".stack-panel", ".cm-case-item",
+  ".contact-card", ".contact-form", ".cc-tile"
+].join(", ");
+const revealTargets = [...document.querySelectorAll(revealSelector)];
+revealTargets.forEach((el, index) => {
+  el.classList.add("reveal");
+  el.style.setProperty("--reveal-delay", `${Math.min(index % 6, 5) * 85}ms`);
+  if (el.matches(".section-head, .evidence-card, .skill-cat, .proj-card, .dl-card, .cm-case-item, .contact-card, .contact-form")) {
+    el.classList.add(index % 2 ? "reveal-from-right" : "reveal-from-left");
+  }
 });
 if (!motionQuery.matches && "IntersectionObserver" in window) {
   document.documentElement.classList.add("motion-ready");
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => entry.target.classList.toggle("in-view", entry.isIntersecting));
-  }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
-  revealTargets.forEach(el => io.observe(el));
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
+  revealTargets.forEach(el => revealObserver.observe(el));
 } else {
   revealTargets.forEach(el => el.classList.add("in-view"));
 }
@@ -586,6 +502,7 @@ function updateScrollUI() {
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
   if (progressBar) progressBar.style.transform = `scaleX(${Math.min(100, Math.max(0, progress)) / 100})`;
+  if (backToTop) backToTop.style.setProperty("--scroll-progress", `${Math.min(100, Math.max(0, progress))}%`);
   if (backToTop) backToTop.classList.toggle("is-visible", window.scrollY > 640);
   scrollTicking = false;
 }

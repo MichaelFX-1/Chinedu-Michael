@@ -1540,3 +1540,48 @@ h1, h2, h3, h4 { letter-spacing: -.025em; }
 @media (prefers-reduced-motion: reduce) {
   .nav-indicator, .dl-card, .dl-ico, .dl-arrow { transition: none !important; }
 }
+
+
+/* Final alignment: keep the profile label attached to the portrait, not above the stage. */
+.profile-badge {
+  top: .8rem;
+  left: .8rem;
+  z-index: 6;
+  margin: 0;
+  transform: translateZ(40px);
+}
+
+/* Restore the animated scan sweep as a clear overlay across the portrait. */
+.profile-stage > .scan-line {
+  z-index: 5;
+  width: 78%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 24%, #fff4bd 50%, var(--accent) 76%, transparent 100%);
+  box-shadow: 0 0 10px var(--accent), 0 0 22px hsl(45 90% 60% / .55);
+  animation: scan 4s ease-in-out infinite;
+}
+
+/* All six section destinations share the same capsule geometry and spacing. */
+.nav-links { gap: .2rem; }
+.nav-links > a.nav-section-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: .62rem .9rem;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+.nav-links > a.nav-section-link:hover,
+.nav-links > a.nav-section-link.is-active {
+  color: var(--fg);
+}
+@media (max-width: 1100px) and (min-width: 861px) {
+  .nav-links { gap: .05rem; }
+  .nav-links > a.nav-section-link { padding-inline: .62rem; font-size: .84rem; }
+}
+@media (max-width: 860px) {
+  .nav-links > a.nav-section-link { width: 100%; justify-content: flex-start; }
+  .nav-indicator { display: none; }
+}

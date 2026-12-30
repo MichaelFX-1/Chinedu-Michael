@@ -431,9 +431,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 
 /* New "browser window" cover used by both projects and experience cards.
   Matches the template: traffic-light dots, code snippet, big title + subtitle. */
-function coverBlock(p, usePreview = true) {
- const src=usePreview&&p.link?"https://image.thum.io/get/width/1200/crop/760/noanimate/"+p.link:"";
- return '<div class="pc-cover '+(src?"pc-cover--preview":"pc-cover--clean")+'">'+(src?'<img class="pc-preview" src="'+esc(src)+'" alt="Live website preview of '+esc(p.title)+'" loading="lazy">':"")+'<div class="pc-cover-shade"></div><div class="pc-cover-title"><span class="pc-cover-cat">'+esc(p.category)+'</span><h3 class="pc-cover-h">'+esc(p.title)+'</h3><p class="pc-cover-sub">'+esc(p.subtitle)+'</p></div></div>';
+function coverBlock(p) {
+  return `<div class="pc-cover pc-cover--${p.cover}">
+    <div class="pc-dots"><span></span><span></span><span></span></div>
+    <pre class="pc-code"><code>const product = build({
+  name: "${esc(p.codeName)}",
+  ship: true,
 });</code></pre>
     <div class="pc-cover-title">
       <span class="pc-cover-cat">${esc(p.category)}</span>
@@ -447,9 +450,24 @@ function coverBlock(p, usePreview = true) {
 
 
 
-function projCard(p, opts = {}, usePreview = true) {
- const featured=opts.featured?" proj-card--featured":"";
- return '<article class="floating-card proj-card proj-card--template'+featured+'">'+coverBlock(p,usePreview)+'<div class="pc-body"><div class="pc-meta-row"><div class="pc-meta">'+esc(p.year)+' · '+esc(p.category)+'</div><a href="'+esc(p.link)+'" target="_blank" rel="noopener" class="pc-arrow" aria-label="Open live site for '+esc(p.title)+'">↗</a></div><h4 class="pc-title">'+esc(p.title)+'</h4><p class="pc-desc">'+esc(p.description)+'</p><div class="tags">'+p.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join("")+'</div><div class="proj-links"><a href="'+esc(p.github)+'" target="_blank" rel="noopener" class="link-accent">⌥ GitHub</a><a href="'+esc(p.link)+'" target="_blank" rel="noopener" class="link-accent">🌐 Live Site ↗</a></div></div></article>';
+function projCard(p, opts = {}) {
+  const featured = opts.featured ? " proj-card--featured" : "";
+  return `<article class="floating-card proj-card proj-card--template${featured}">
+    ${coverBlock(p)}
+    <div class="pc-body">
+      <div class="pc-meta-row">
+        <div class="pc-meta">${esc(p.year)} · ${esc(p.category)}</div>
+        <a href="${p.link}" target="_blank" rel="noopener" class="pc-arrow" aria-label="Open live site for ${esc(p.title)}">↗</a>
+      </div>
+      <h4 class="pc-title">${esc(p.title)}</h4>
+      <p class="pc-desc">${esc(p.description)}</p>
+      <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="proj-links">
+        <a href="${p.github}" target="_blank" rel="noopener" class="link-accent">⌥ GitHub</a>
+        <a href="${p.link}" target="_blank" rel="noopener" class="link-accent">🌐 Live Site ↗</a>
+      </div>
+    </div>
+  </article>`;
 }
 
 function skillCatCard(c) {
@@ -485,7 +503,7 @@ document.getElementById("skillsGrid").innerHTML = skillCategories.map(skillCatCa
 document.getElementById("devTools").innerHTML = devTools.map(([n,i])=>`<div class="tool"><span>${i}</span><span>${esc(n)}</span></div>`).join("");
 document.getElementById("platformTools").innerHTML = platformTools.map(([n,i])=>`<div class="tool"><span>${i}</span><span>${esc(n)}</span></div>`).join("");
 document.getElementById("servicesGrid").innerHTML = services.map(svcCard).join("");
-document.getElementById("experienceGrid").innerHTML = experience.map(p=>projCard(p,{},false)).join("");
+document.getElementById("experienceGrid").innerHTML = experience.map(projCard).join("");
 document.getElementById("downloadsGrid").innerHTML = downloads.map(dlCard).join("");
 document.getElementById("strengthsGrid").innerHTML = strengths.map(sCard).join("");
 
@@ -531,8 +549,14 @@ document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click"
   document.getElementById("navLinks").classList.remove("open");
 }));
 
-const revealTargets=document.querySelectorAll(".reveal,.skill-row,.floating-card,.stat,.tool,.eco-row");
-if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle("in-view",e.isIntersecting)),{threshold:.08,rootMargin:"0px 0px -36px 0px"});revealTargets.forEach(el=>{if(!el.classList.contains("reveal"))el.classList.add("reveal");io.observe(el);});}else revealTargets.forEach(el=>el.classList.add("in-view"));
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); } });
+}, { threshold: .15 });
+document.querySelectorAll(".reveal, .skill-row, .floating-card, .stat, .tool, .eco-row").forEach(el => {
+  if (!el.classList.contains("reveal")) el.classList.add("reveal");
+  io.observe(el);
+});
+
 document.getElementById("contactForm").addEventListener("submit", e => {
   e.preventDefault();
   const f = new FormData(e.target);
@@ -547,5 +571,3 @@ const stack = ["HTML5", "CSS3", "JavaScript ES6+", "TypeScript", "React", "Tailw
 
 // Dynamically populates the tech stack items inside the evidence section's stack cloud panel
 document.getElementById("stackCloud").innerHTML = stack.map(x => `<span class="stack-item">${esc(x)}</span>`).join("");
-
-(function(){const bar=document.createElement("div");bar.className="scroll-progress";document.body.appendChild(bar);const top=document.createElement("button");top.className="back-to-top";top.type="button";top.setAttribute("aria-label","Back to top");top.textContent="↑";document.body.appendChild(top);top.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform="scaleX("+Math.max(0,Math.min(1,max?scrollY/max:0))+")";top.classList.toggle("is-visible",scrollY>520);};addEventListener("scroll",update,{passive:true});addEventListener("resize",update);update();const links=[...document.querySelectorAll("#navLinks a[href^='#']")];const sections=[...document.querySelectorAll("section[id]")];if("IntersectionObserver" in window){const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle("is-active",l.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-32% 0px -58% 0px"});sections.forEach(s=>ob.observe(s));}})();

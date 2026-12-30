@@ -432,17 +432,20 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 /* New "browser window" cover used by both projects and experience cards.
   Matches the template: traffic-light dots, code snippet, big title + subtitle. */
 function coverBlock(p) {
-  return `<div class="pc-cover pc-cover--${p.cover}">
-    <div class="pc-dots"><span></span><span></span><span></span></div>
-    <pre class="pc-code"><code>const product = build({
-  name: "${esc(p.codeName)}",
-  ship: true,
-});</code></pre>
-    <div class="pc-cover-title">
-      <span class="pc-cover-cat">${esc(p.category)}</span>
-      <h3 class="pc-cover-h">${esc(p.title)}</h3>
-      <p class="pc-cover-sub">${esc(p.subtitle)}</p>
+  const hasLivePreview = /^https?:\/\//i.test(p.link) && /\.netlify\.app(?:\/|$)/i.test(p.link);
+  const previewUrl = hasLivePreview
+    ? `https://image.thum.io/get/width/1280/crop/800/noanimate/${p.link}`
+    : "";
+  return `<div class="pc-cover pc-cover--preview${hasLivePreview ? " has-preview" : " preview-unavailable"}">
+    ${hasLivePreview
+      ? `<img class="project-preview-image" src="${esc(previewUrl)}" alt="Live website preview of ${esc(p.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.pc-cover').classList.add('preview-unavailable');this.remove();">`
+      : ""}
+    <div class="preview-fallback" aria-label="Website preview unavailable">
+      <span class="preview-fallback-label">${hasLivePreview ? "LIVE WEBSITE PREVIEW" : "PROJECT / ENGAGEMENT"}</span>
+      <strong>${esc(p.title)}</strong>
+      <span>${hasLivePreview ? "Preview could not be loaded" : esc(p.subtitle)}</span>
     </div>
+    <span class="preview-category">${esc(p.category)}</span>
   </div>`;
 }
 
@@ -542,20 +545,51 @@ document.getElementById("themeToggle").addEventListener("click", () => {
   document.getElementById("themeToggle").textContent = cur === "dark" ? "☀️" : "🌙";
 });
 
-document.getElementById("menuBtn").addEventListener("click", () => {
-  document.getElementById("navLinks").classList.toggle("open");
+const menuButton = document.getElementById("menuBtn");
+const navigationLinks = document.getElementById("navLinks");
+menuButton.addEventListener("click", () => {
+  const isOpen = navigationLinks.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+  menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
 });
 document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click", () => {
-  document.getElementById("navLinks").classList.remove("open");
+  navigationLinks.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+  menuButton.setAttribute("aria-label", "Open navigation");
 }));
 
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); } });
-}, { threshold: .15 });
-document.querySelectorAll(".reveal, .skill-row, .floating-card, .stat, .tool, .eco-row").forEach(el => {
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const revealTargets = document.querySelectorAll(".reveal, .skill-row, .floating-card, .stat, .tool, .eco-row");
+revealTargets.forEach(el => {
   if (!el.classList.contains("reveal")) el.classList.add("reveal");
-  io.observe(el);
 });
+if (!motionQuery.matches && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("motion-ready");
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.target.classList.toggle("in-view", entry.isIntersecting));
+  }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+  revealTargets.forEach(el => io.observe(el));
+} else {
+  revealTargets.forEach(el => el.classList.add("in-view"));
+}
+const progressBar = document.getElementById("scrollProgress");
+const backToTop = document.getElementById("backToTop");
+let scrollTicking = false;
+function updateScrollUI() {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+  if (progressBar) progressBar.style.transform = `scaleX(${Math.min(100, Math.max(0, progress)) / 100})`;
+  if (backToTop) backToTop.classList.toggle("is-visible", window.scrollY > 640);
+  scrollTicking = false;
+}
+window.addEventListener("scroll", () => {
+  if (!scrollTicking) {
+    window.requestAnimationFrame(updateScrollUI);
+    scrollTicking = true;
+  }
+}, { passive: true });
+updateScrollUI();
+if (backToTop) backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: motionQuery.matches ? "auto" : "smooth" }));
 
 document.getElementById("contactForm").addEventListener("submit", e => {
   e.preventDefault();

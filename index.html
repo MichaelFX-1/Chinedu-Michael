@@ -35,6 +35,8 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#work">Skip to main content</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
   <div class="container nav-inner">
@@ -49,12 +51,12 @@
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
       <a href="#contact" class="btn-dark">Let's Talk</a>
     </div>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
   </div>
 </nav>
 
 <!-- ABOUT (hero) -->
-<section id="about" class="section about gradient-bg">
+<section id="hero" class="section about gradient-bg">
   <div class="shape shape-1"></div>
   <div class="shape shape-2"></div>
   <div class="container grid-2 reveal">
@@ -372,5 +374,6 @@
 </footer>
 
 <script src="script.js"></script>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
 </body>
 </html>

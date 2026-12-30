@@ -548,7 +548,7 @@ revealTargets.forEach((el, index) => {
   if (!el.classList.contains("reveal")) el.classList.add("reveal");
   if (!el.closest(".contact-card") && !el.matches(".contact-form")) {
     el.style.setProperty("--reveal-delay", `${Math.min(index % 5, 4) * 75}ms`);
-    if (el.matches(".evidence-card, .svc-card, .tool, .skill-cat")) {
+    if (el.matches(".evidence-card, .svc-card, .tool, .skill-cat, .section-head, .about-sticky, .about-body, .cm-case-heading")) {
       el.classList.add(index % 2 ? "reveal-from-right" : "reveal-from-left");
     }
   }

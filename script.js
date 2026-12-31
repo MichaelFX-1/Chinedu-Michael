@@ -299,7 +299,7 @@ function projCard(p, opts = {}) {
   const caseStudy = opts.kind === "experience" ? null : caseStudyByProject.get(p.title);
   const actions = [];
   if (secondaryUrl) actions.push({label:"GitHub ↗",url:secondaryUrl});
-  if (isLiveSite) actions.push({label:"Live ↗",url:p.link});
+  if (isLiveSite) actions.push({label:p.codeName === "quiz" ? "Play Quiz ↗" : "Live ↗",url:p.link});
   else if (!secondaryUrl && isSourceLink) actions.push({label:"GitHub ↗",url:p.link});
   else if (!isSourceLink && p.link) actions.push({label:"Project ↗",url:p.link});
   return '<article class="floating-card proj-card proj-card--template' + featured + '">' +

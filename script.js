@@ -76,7 +76,7 @@ const experience = [
   {
     title: "Deliver-Now",
     subtitle: "Frontend Developer / Web Developer",
-    category: "PROJECT · COMPLETED",
+    category: "COMPANY · COMPLETED",
     year: "May 2026",
     codeName: "deliver",
     cover: "blue",
@@ -89,7 +89,7 @@ const experience = [
   {
     title: "POW (Proof of Work)",
     subtitle: "Frontend Developer / Web Developer",
-    category: "PROJECT · COMPLETED",
+    category: "COMPANY · COMPLETED",
     year: "Mar 2026",
     codeName: "pow",
     cover: "amber",

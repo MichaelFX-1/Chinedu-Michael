@@ -100,14 +100,29 @@ const experience = [
   },
   
   {
+    title: "POW (Proof of Work)",
+    subtitle: "Frontend Developer / Web Developer",
+    category: "PROJECT · COMPLETED",
+    year: "Mar 2026",
+    codeName: "pow",
+    cover: "amber",
+    description: "Contributing to frontend development and portfolio infrastructure, focusing on responsive interfaces, reusable UI structures, and polished portfolio experiences.",
+    tags: ["Frontend", "Portfolio", "UI"],
+    link: "https://x.com/mypowapp",
+    github: "https://x.com/mypowapp"
+  }
+];
+
+const achievements = [
+  {
     title: "PercorsoTech",
-    subtitle: "Frontend Development Intern / Learner",
-    category: "TRAINING · COMPLETED",
+    subtitle: "Frontend Development Training",
+    category: "PROFESSIONAL DEVELOPMENT",
     year: "Sep 2025–Nov 2025",
     codeName: "percorso",
     cover: "dark",
-    description: "Engaged in structured frontend development learning, practical web projects, and real-world technology workflows.",
-    tags: ["Frontend", "Web", "Education"],
+    description: "Completed a structured frontend development learning experience focused on practical web projects, foundational development skills, and real-world technology workflows.",
+    tags: ["Frontend Development", "Web Projects", "Training"],
     link: "https://percorsotech.com/",
     github: "https://www.linkedin.com/company/percorsotech/"
   }
@@ -315,6 +330,7 @@ function projCard(p, opts = {}) {
 }
 document.getElementById("devProjects").innerHTML = devProjects.map((p, i) => projCard(p, { featured: i === 0 })).join("");
 document.getElementById("experienceGrid").innerHTML = experience.map(p => projCard(p, { kind: "experience" })).join("");
+document.getElementById("achievementsGrid").innerHTML = achievements.map(p => projCard(p, { kind: "experience" })).join("");
 
 /* Independent sliding liquid-glass selector for each project's action rail. */
 document.querySelectorAll("[data-liquid-actions]").forEach(group => {

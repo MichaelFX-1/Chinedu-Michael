@@ -2950,3 +2950,76 @@ body.cm-usecase-open{overflow:hidden}.cm-usecase-modal{position:fixed;z-index:20
 [data-theme="dark"] #hero .hero-action-groups{border-top-color:rgba(185,215,245,.2);}
 @media(max-width:900px){#hero .hero-action-groups{margin-top:2.1rem;padding-top:1.35rem;}}
 @media(max-width:600px){#hero .hero-action-groups{margin-top:1.85rem;padding-top:1.15rem;}}
+
+
+/* Projects introduction: strong editorial hierarchy for completed work. */
+#work .work-intro-head{
+  position:relative;
+  max-width:900px;
+  margin:0 auto 3.25rem;
+  padding:0 0 2rem;
+  text-align:left;
+}
+#work .work-intro-kicker{
+  display:flex;
+  align-items:center;
+  gap:.72rem;
+  margin-bottom:1.25rem;
+  color:var(--primary);
+  font:800 .7rem/1.2 var(--font-body);
+  letter-spacing:.2em;
+}
+#work .work-intro-kicker-line{
+  display:inline-block;
+  width:2.4rem;
+  height:2px;
+  border-radius:9px;
+  background:var(--grad-primary);
+  box-shadow:0 0 14px color-mix(in srgb,var(--primary) 45%,transparent);
+}
+#work .work-intro-kicker-index{
+  margin-left:auto;
+  color:var(--muted);
+  font-size:.64rem;
+  letter-spacing:.14em;
+}
+#work .work-intro-title{
+  max-width:850px;
+  margin:0;
+  font:800 clamp(3rem,7.4vw,6.4rem)/.98 var(--font-body);
+  letter-spacing:-.075em;
+  text-wrap:balance;
+}
+#work .work-intro-title .grad{font-style:normal}
+#work .work-intro-lead{
+  max-width:680px;
+  margin:1.5rem 0 .65rem;
+  color:var(--fg);
+  font-size:clamp(1.08rem,2vw,1.38rem);
+  font-weight:650;
+  line-height:1.5;
+  letter-spacing:-.025em;
+}
+#work .work-intro-description{
+  max-width:720px;
+  margin:0;
+  color:var(--muted);
+  font-size:clamp(.92rem,1.25vw,1.02rem);
+  line-height:1.85;
+}
+#work .work-intro-head:after{
+  content:"";
+  display:block;
+  width:min(100%,720px);
+  height:1px;
+  margin-top:2rem;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--primary) 48%,transparent),color-mix(in srgb,var(--border) 60%,transparent),transparent);
+}
+@media(max-width:600px){
+  #work .work-intro-head{margin-bottom:2.3rem;padding-bottom:1.25rem}
+  #work .work-intro-kicker{gap:.5rem;font-size:.62rem;letter-spacing:.15em}
+  #work .work-intro-kicker-index{font-size:.56rem;letter-spacing:.08em}
+  #work .work-intro-title{font-size:clamp(2.65rem,13vw,4.1rem);line-height:1.02}
+  #work .work-intro-lead{margin-top:1.1rem;font-size:1.04rem}
+  #work .work-intro-description{font-size:.9rem;line-height:1.75}
+}

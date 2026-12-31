@@ -246,7 +246,7 @@ const caseStudies = [
   blocks:[
    ["USE CASE","A responsive professional template focused on structured presentation of projects, profile information and contact options."],
    ["MY ROLE","Frontend implementation of the page structure, responsive layout and visual presentation."],
-   ["KEY FEATURES","Responsive hero section; project showcase; about and profile sections; contact flow; mobile-friendly navigation."],
+   ["KEY FEATURES","Responsive hero section; project showcase; hero and profile content; contact flow; mobile-friendly navigation."],
    ["TECHNICAL FOCUS","Semantic HTML structure, CSS layout, responsive presentation and information hierarchy."],
    ["CHALLENGE","Creating a clean, professional interface from a simple template structure while keeping content easy to scan."],
    ["HOW I SOLVED IT","Used structured sections, responsive CSS and clear navigation patterns to separate identity, work and contact content."],
@@ -500,7 +500,7 @@ if ("IntersectionObserver" in window) {
     const activeLink = sectionNavLinks.find(link => link.hash === `#${visible.target.id}`);
     if (activeLink) moveNavIndicator(activeLink);
   }, { rootMargin: "-24% 0px -58% 0px", threshold: [0, .15, .35, .6] });
-  ["work","about","skills","experience","downloads","contact"].forEach(id => {
+  ["work","skills","experience","downloads","contact"].forEach(id => {
     const section = document.getElementById(id);
     if (section) sectionObserver.observe(section);
   });

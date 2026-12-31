@@ -11,7 +11,8 @@ link:"https://lydiaapparel.netlify.app/", github:"https://github.com/MichaelFX-1
 tags:["HTML5","CSS3","JavaScript","Responsive UI"] },
 
 { title:"POW — Portfolio Template 1", subtitle:"Proof of Work template system", category:"PORTFOLIO SYSTEM", year:"2026",
-codeName:"pow1", cover:"blue",
+codeName:"pow1",
+previewImage:"https://image.thum.io/get/width/1440/crop/1000/wait/15/noanimate/https://portfoliotemplate0.netlify.app/?__preview=20261231-portfolio1", cover:"blue",
 description:"A production-ready portfolio template for developers, with reusable section primitives and a single-source content model.",
 link:"https://portfoliotemplate0.netlify.app/", github:"https://github.com/MichaelFX-1/Portfolio-Template-1",
 tags:["HTML5","CSS3","TypeScript","Responsive UI"] },
@@ -29,7 +30,8 @@ link:"https://kulvixproject.netlify.app/", github:"https://github.com/MichaelFX-
 tags:["HTML5","CSS3","JavaScript","Responsive UI"] },
 
 { title:"Personal Portfolio", subtitle:"Professional identity hub", category:"PORTFOLIO", year:"2026",
-codeName:"personal", cover:"blue",
+codeName:"personal",
+previewImage:"https://image.thum.io/get/width/1440/crop/1000/wait/12/noanimate/https://chinedumichael.netlify.app/?__preview=20261231-current", cover:"blue",
 description:"The original portfolio site — the foundation this dashboard expands on.",
 link:"https://chinedumichael.netlify.app/", github:"https://github.com/MichaelFX-1/Chinedu-Michael",
 tags:["HTML5","CSS3","JavaScript"] },
@@ -41,7 +43,8 @@ link:"https://yhudeecollection.netlify.app/", github:"https://github.com/Michael
 tags:["HTML5","CSS3","JavaScript"] },
 
 { title:"Sage Arts", subtitle:"Business services & creative studio", category:"BUSINESS SERVICES", year:"2026",
-codeName:"sage", cover:"dark",
+codeName:"sage",
+previewImage:"https://image.thum.io/get/width/1440/crop/1000/wait/20/noanimate/https://sageartcollection.netlify.app/?__preview=20261231-home", cover:"dark",
 description:"A poised art-business presence with a portfolio gallery, services overview, and booking inquiry flow.",
 link:"https://sageartcollection.netlify.app/", github:"https://github.com/MichaelFX-1/Sage-Arts",
 tags:["HTML5","CSS3","JavaScript","Responsive UI"] },

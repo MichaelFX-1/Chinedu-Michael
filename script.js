@@ -276,7 +276,7 @@ function coverBlock(p) {
     : "";
   return `<div class="pc-cover pc-cover--preview${hasLivePreview ? " has-preview" : " preview-unavailable"}">
     ${hasLivePreview
-      ? `<img class="project-preview-image" src="${esc(previewUrl)}" alt="Live website preview of ${esc(p.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.pc-cover').classList.add('preview-unavailable');this.remove();">`
+      ? `<img class="project-preview-image${p.codeName === "quiz" ? " project-preview-image--quiz" : ""}" src="${esc(previewUrl)}" alt="Live website preview of ${esc(p.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.pc-cover').classList.add('preview-unavailable');this.remove();">`
       : ""}
     <div class="preview-fallback" aria-label="Website preview unavailable">
       <span class="preview-fallback-label">${hasLivePreview ? "LIVE WEBSITE PREVIEW" : "PROJECT / ENGAGEMENT"}</span>

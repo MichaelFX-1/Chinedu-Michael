@@ -299,10 +299,10 @@ function openProjectUseCase(project, trigger) {
     visualImage.alt = "";
   }
   useCaseModal.querySelector(".cm-case-content").innerHTML = item.blocks.map(block =>
-    '<article class="cm-case-block ' + (block[2] ? "is-full" : "") + '"><h3>' + cmEscape(block[0]) + '</h3><p>' + cmEscape(block[1]) + '</p></article>'
+    '<article class="cm-case-block ' + (block[2] ? "is-full" : "") + '"><h3>' + esc(block[0]) + '</h3><p>' + esc(block[1]) + '</p></article>'
   ).join("");
   useCaseModal.querySelector(".cm-case-links").innerHTML = item.links.map((url,index) =>
-    '<a class="cm-case-link ' + (index===0 && item.links.length>1 ? "is-primary" : "") + '" href="' + cmEscape(url) + '" target="_blank" rel="noopener noreferrer">' + (index===0 && item.links.length>1 ? "Live project ↗" : "GitHub ↗") + '</a>'
+    '<a class="cm-case-link ' + (index===0 && item.links.length>1 ? "is-primary" : "") + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + (index===0 && item.links.length>1 ? "Live project ↗" : "GitHub ↗") + '</a>'
   ).join("");
   useCaseModal.hidden = false;
   document.body.classList.add("cm-usecase-open");

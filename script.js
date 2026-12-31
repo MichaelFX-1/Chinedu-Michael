@@ -31,10 +31,10 @@ tags:["HTML5","CSS3","JavaScript","Responsive UI"] },
 { title:"Personal Portfolio", subtitle:"Professional identity hub", category:"PORTFOLIO", year:"2026",
 codeName:"personal", cover:"blue",
 description:"The original portfolio site — the foundation this dashboard expands on.",
-link:"https://chinedumichael.netlify.app/", github:"https://github.com/MichaelFX-1/Chinedu-Michael-Portfolio",
+link:"https://chinedumichael.netlify.app/", github:"https://github.com/MichaelFX-1/Chinedu-Michael",
 tags:["HTML5","CSS3","JavaScript"] },
 
-{ title:"Yhudee Collection", subtitle:"Timeless elegance, luxury redefined", category:"E.COMMERCE / LUXURY", year:"2026",
+{ title:"Yhudee Empire", subtitle:"Timeless elegance, luxury redefined", category:"E.COMMERCE / LUXURY", year:"2026",
 codeName:"yhudee", cover:"amber",
 description:"Boutique luxury accessories storefront with cinematic hero, product reveal animations, and minimal navigation.",
 link:"https://yhudeecollection.netlify.app/", github:"https://github.com/MichaelFX-1/Yhudee-Empire",
@@ -235,7 +235,7 @@ function openProjectUseCase(project, trigger) {
   const liveUrl = projectData && projectData.link;
   if (liveUrl && /^https:\/\//i.test(liveUrl) && liveUrl.includes(".netlify.app")) {
     visual.hidden = false;
-    visualImage.src = "https://image.thum.io/get/width/1440/crop/900/noanimate/" + liveUrl;
+    visualImage.src = "https://image.thum.io/get/width/1440/crop/1000/maxAge/1/noanimate/" + liveUrl + "?portfolioPreview=20261231";
     visualImage.alt = item.project + " live website interface preview";
   } else {
     visual.hidden = true;
@@ -272,7 +272,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 function coverBlock(p) {
   const hasLivePreview = /^https?:\/\//i.test(p.link) && /\.netlify\.app(?:\/|$)/i.test(p.link);
   const previewUrl = hasLivePreview
-    ? `https://image.thum.io/get/width/1280/crop/800/noanimate/${p.link}`
+    ? `https://image.thum.io/get/width/1280/crop/1000/maxAge/1/noanimate/${p.link}?portfolioPreview=20261231`
     : "";
   return `<div class="pc-cover pc-cover--preview${hasLivePreview ? " has-preview" : " preview-unavailable"}">
     ${hasLivePreview

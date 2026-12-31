@@ -2450,3 +2450,36 @@ h1, h2, h3, h4 { letter-spacing: -.025em; }
     animation:portraitBeamTravelClean 3.4s linear infinite !important;
   }
 }
+
+
+/* Contact-card Send a message CTA: mirror the proven theme-aware
+   Let's Talk navigation button colours without changing its layout. */
+[data-theme="light"] #contact .contact-card .cc-actions > a.cc-btn-primary,
+[data-theme="light"] #contact .contact-card .cc-actions > a.cc-btn-primary:visited,
+[data-theme="light"] #contact .contact-card .cc-actions > a.cc-btn-primary:hover,
+[data-theme="light"] #contact .contact-card .cc-actions > a.cc-btn-primary:focus,
+[data-theme="light"] #contact .contact-card .cc-actions > a.cc-btn-primary:focus-visible,
+[data-theme="light"] #contact .contact-card .cc-actions > a.cc-btn-primary:active {
+  background:#102a4c !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+[data-theme="light"] #contact .contact-card .cc-actions > a.cc-btn-primary * {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-primary,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-primary:visited,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-primary:hover,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-primary:focus,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-primary:focus-visible,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-primary:active {
+  background:#fff !important;
+  color:#102a4c !important;
+  -webkit-text-fill-color:#102a4c !important;
+  border-color:rgba(16,42,76,.12) !important;
+}
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-primary * {
+  color:#102a4c !important;
+  -webkit-text-fill-color:#102a4c !important;
+}

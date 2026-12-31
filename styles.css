@@ -2716,30 +2716,66 @@ h1, h2, h3, h4 { letter-spacing: -.025em; }
   }
 }
 
-/* Professional Summary: strong secondary hierarchy, always below the name heading */
-#professional-summary-tagline.hero-tagline {
-  display: block;
-  max-width: 780px;
-  margin: .35rem 0 1.8rem;
+/* Hero identity: one explicit, isolated implementation for the name and positioning line. */
+#hero .hero-identity {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+}
+#hero .hero-identity-name {
+  margin: 0 0 1.05rem;
+  font-family: var(--font-body);
+  font-size: clamp(2.8rem, 5.4vw, 5.1rem);
+  font-weight: 800;
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+#hero .hero-identity-name .grad {
+  font-style: normal;
+}
+#hero .hero-identity-tagline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  column-gap: .48em;
+  row-gap: .32em;
+  max-width: 740px;
+  margin: 0 0 1.8rem;
   color: var(--fg);
   font-family: var(--font-body);
-  font-size: clamp(1.45rem, 2.55vw, 2rem);
-  font-weight: 800;
-  line-height: 1.28;
-  letter-spacing: -.045em;
-  text-wrap: balance;
+  font-size: clamp(1.12rem, 2vw, 1.55rem);
+  font-weight: 750;
+  line-height: 1.45;
+  letter-spacing: -.035em;
+  text-wrap: pretty;
 }
-#professional-summary-tagline.hero-tagline span {
-  display: inline-block;
+#hero .hero-identity-item {
+  display: inline;
+}
+#hero .hero-identity-divider {
   color: var(--primary);
-  opacity: .9;
-  padding-inline: .12em;
   font-weight: 600;
+  opacity: .95;
+}
+#hero .hero-identity .cta-row {
+  margin-top: 0;
+}
+@media (max-width: 900px) {
+  #hero .hero-identity-tagline {
+    justify-content: center;
+  }
 }
 @media (max-width: 600px) {
-  #professional-summary-tagline.hero-tagline {
+  #hero .hero-identity-name {
+    font-size: clamp(2.55rem, 11.5vw, 3.6rem);
+    line-height: 1.02;
+  }
+  #hero .hero-identity-tagline {
     max-width: 34ch;
-    font-size: clamp(1.12rem, 4.8vw, 1.42rem);
-    line-height: 1.42;
+    margin-inline: auto;
+    font-size: clamp(1.02rem, 4.35vw, 1.28rem);
+    line-height: 1.5;
+    column-gap: .38em;
   }
 }

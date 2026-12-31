@@ -235,7 +235,7 @@ function openProjectUseCase(project, trigger) {
   const liveUrl = projectData && projectData.link;
   if (liveUrl && /^https:\/\//i.test(liveUrl) && liveUrl.includes(".netlify.app")) {
     visual.hidden = false;
-    visualImage.src = "https://image.thum.io/get/width/1440/crop/1000/maxAge/1/noanimate/" + liveUrl + "?portfolioPreview=20261231";
+    visualImage.src = "https://image.thum.io/get/width/1440/crop/1000/wait/5/noanimate/" + liveUrl;
     visualImage.alt = item.project + " live website interface preview";
   } else {
     visual.hidden = true;
@@ -272,11 +272,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 function coverBlock(p) {
   const hasLivePreview = /^https?:\/\//i.test(p.link) && /\.netlify\.app(?:\/|$)/i.test(p.link);
   const previewUrl = hasLivePreview
-    ? `https://image.thum.io/get/width/1280/crop/1000/maxAge/1/noanimate/${p.link}?portfolioPreview=20261231`
+    ? `https://image.thum.io/get/width/1440/crop/1000/wait/5/noanimate/${p.link}`
     : "";
   return `<div class="pc-cover pc-cover--preview${hasLivePreview ? " has-preview" : " preview-unavailable"}">
     ${hasLivePreview
-      ? `<img class="project-preview-image${p.codeName === "quiz" ? " project-preview-image--quiz" : ""}" src="${esc(previewUrl)}" alt="Live website preview of ${esc(p.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.pc-cover').classList.add('preview-unavailable');this.remove();">`
+      ? `<img class="project-preview-image${p.codeName === "quiz" ? " project-preview-image--quiz" : ""}" src="${esc(previewUrl)}" alt="Live website preview of ${esc(p.title)}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.pc-cover').classList.add('preview-unavailable');this.remove();">`
       : ""}
     <div class="preview-fallback" aria-label="Website preview unavailable">
       <span class="preview-fallback-label">${hasLivePreview ? "LIVE WEBSITE PREVIEW" : "PROJECT / ENGAGEMENT"}</span>

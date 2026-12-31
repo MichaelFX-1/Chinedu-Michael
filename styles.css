@@ -209,14 +209,6 @@ em { font-style: italic; }
 .svc-card .svc-ico { width: 56px; height: 56px; border-radius: .75rem; display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 1rem; transition: transform .2s; }
 .svc-card:hover .svc-ico { transform: scale(1.1) rotate(5deg); }
 
-/* ============ Downloads ============ */
-.dl-card { display: block; padding: 2rem; border-width: 2px; border-style: solid; transition: transform .3s, box-shadow .3s, border-color .3s; }
-.dl-card .dl-ico { width: 56px; height: 56px; background: var(--card); border-radius: 1rem; display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 1rem; box-shadow: var(--shadow-card); transition: transform .2s; }
-.dl-card:hover .dl-ico { transform: scale(1.1); }
-.dl-card h3 { font-size: 1.25rem; margin-bottom: .5rem; transition: color .2s; }
-.dl-card:hover h3 { color: var(--primary); }
-.dl-card .dl-meta { color: var(--primary); font-weight: 500; font-size: .9rem; margin-top: 1rem; }
-
 /* ============ Testimonials ============ */
 .t-card { position: relative; padding: 2rem; }
 .t-quote { position: absolute; top: -1rem; left: -.5rem; width: 40px; height: 40px; background: var(--accent); color: var(--accent-fg); border-radius: 50%; display: grid; place-items: center; font-size: 1.2rem; font-weight: 700; }
@@ -1028,11 +1020,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .motion-ready .reveal-from-left.in-view,
 .motion-ready .reveal-from-right.in-view { transform: translate3d(0,0,0); }
 .section-head .badge, .badge { box-shadow: 0 6px 18px rgba(20,54,91,.09), inset 0 1px 0 rgba(255,255,255,.3); }
-.proj-card, .svc-card, .skill-cat, .dl-card, .t-card {
+.proj-card, .svc-card, .skill-cat, .t-card {
   transform-style: preserve-3d;
 }
 @media (hover:hover) and (pointer:fine) {
-  .proj-card:hover:hover, .svc-card:hover, .skill-cat:hover, .dl-card:hover {
+  .proj-card:hover:hover, .svc-card:hover, .skill-cat:hover:hover {
     transform: translateY(-7px);
   }
 }
@@ -1161,7 +1153,7 @@ body {
     box-shadow: 0 32px 78px rgba(19,53,91,.19), inset 0 1px 0 rgba(255,255,255,.95) !important;
   }
 }
-.skill-cat, .proj-card, .dl-card, .contact-card, .contact-form {
+.skill-cat, .proj-card, .contact-card, .contact-form {
   border-radius: 1.5rem !important;
 }
 .btn-primary, .btn-outline, .btn-accent, .btn-dark, .cc-btn-primary, .cc-btn-ghost, .theme-toggle, .menu-btn {
@@ -1375,7 +1367,7 @@ h1, h2, h3, h4 { letter-spacing: -.025em; }
   .profile-badge { top: -2rem; left: .85rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nav-indicator, .dl-card, .dl-ico, .dl-arrow { transition: none !important; }
+  .nav-indicator, .dl-ico, .dl-arrow { transition: none !important; }
 }
 
 

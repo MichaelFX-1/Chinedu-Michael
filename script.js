@@ -99,19 +99,7 @@ const experience = [
     github: "https://x.com/mypowapp"
   },
   
-  {
-    title: "POW (Proof of Work)",
-    subtitle: "Frontend Developer / Web Developer",
-    category: "PROJECT · COMPLETED",
-    year: "Mar 2026",
-    codeName: "pow",
-    cover: "amber",
-    description: "Contributing to frontend development and portfolio infrastructure, focusing on responsive interfaces, reusable UI structures, and polished portfolio experiences.",
-    tags: ["Frontend", "Portfolio", "UI"],
-    link: "https://x.com/mypowapp",
-    github: "https://x.com/mypowapp"
-  }
-];
+ ];
 
 const achievements = [
   {
@@ -432,7 +420,7 @@ if ("IntersectionObserver" in window) {
     const activeLink = sectionNavLinks.find(link => link.hash === `#${visible.target.id}`);
     if (activeLink) moveNavIndicator(activeLink);
   }, { rootMargin: "-24% 0px -58% 0px", threshold: [0, .15, .35, .6] });
-  ["work","experience","contact"].forEach(id => {
+  ["work","experience","achievements","contact"].forEach(id => {
     const section = document.getElementById(id);
     if (section) sectionObserver.observe(section);
   });

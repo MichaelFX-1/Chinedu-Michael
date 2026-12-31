@@ -2716,28 +2716,30 @@ h1, h2, h3, h4 { letter-spacing: -.025em; }
   }
 }
 
-/* Professional tagline: prominent, but always subordinate to the name heading */
-.hero-tagline {
-  max-width: 720px;
-  margin: -.15rem 0 1.7rem;
+/* Professional Summary: strong secondary hierarchy, always below the name heading */
+#professional-summary-tagline.hero-tagline {
+  display: block;
+  max-width: 780px;
+  margin: .35rem 0 1.8rem;
   color: var(--fg);
   font-family: var(--font-body);
-  font-size: clamp(1.2rem, 2.05vw, 1.75rem);
-  font-weight: 700;
-  line-height: 1.38;
-  letter-spacing: -.035em;
+  font-size: clamp(1.45rem, 2.55vw, 2rem);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -.045em;
+  text-wrap: balance;
 }
-.hero-tagline span {
+#professional-summary-tagline.hero-tagline span {
   display: inline-block;
   color: var(--primary);
-  opacity: .82;
-  padding-inline: .16em;
-  font-weight: 500;
+  opacity: .9;
+  padding-inline: .12em;
+  font-weight: 600;
 }
 @media (max-width: 600px) {
-  .hero-tagline {
-    max-width: 35ch;
-    font-size: clamp(1.08rem, 4.6vw, 1.3rem);
-    line-height: 1.5;
+  #professional-summary-tagline.hero-tagline {
+    max-width: 34ch;
+    font-size: clamp(1.12rem, 4.8vw, 1.42rem);
+    line-height: 1.42;
   }
 }

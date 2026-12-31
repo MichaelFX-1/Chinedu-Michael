@@ -56,62 +56,6 @@ tags:["HTML5","CSS3","TypeScript","Responsive UI"] },
 
 
 
-const skillCategories = [
-  {
-    title: "Core Frontend",
-    icon: "⚡",
-    skills: [
-      ["HTML5 (Semantic, SEO-ready)", 100],
-      ["CSS3 (Responsive, Flexbox, Grid)", 100],
-      ["JavaScript ES6+", 100],
-      ["TypeScript", 100],
-      ["React", 100],
-      ["DOM APIs & Interaction", 100]
-    ]
-  },
-  
-  {
-    title: "UI & Application Development",
-    icon: "🎨",
-    skills: [
-      ["Responsive UI Development", 100],
-      ["Component-Based UI", 100],
-      ["Tailwind CSS", 100],
-      ["CSS Grid & Flexbox", 100],
-      ["Accessibility", 100],
-      ["Figma / UI Implementation", 100]
-    ]
-  },
-  
-  {
-  title: "Engineering & Workflow",
-  icon: "🛠️",
-  skills: [
-    ["REST API Integration", 100],
-    ["State Management", 100],
-    ["Git & GitHub", 100],
-    ["Chrome DevTools", 100],
-    ["Frontend Debugging", 100],
-    ["Frontend Testing", 100]
-  ]
-},
-
-{
-  title: "Deployment & Web Workflow",
-  icon: "🚀",
-  skills: [
-    ["Netlify Deployment", 100],
-    ["Cross-Browser Compatibility", 100],
-    ["Performance Optimization", 100],
-    ["Semantic Web Development", 100],
-    ["Responsive Design", 100],
-    ["Modern Development Workflow", 100]
-  ]
-}
-];
-
-
-
 /* Orbit + bar visualization data (NEW — complements the existing tool grids) */
 /* Experience now uses the same project-card template (cover + code snippet)
    so the "Companies I'm working with" section visually matches the brief. */
@@ -390,12 +334,6 @@ function projCard(p, opts = {}) {
     (caseStudy ? '<button type="button" class="proj-action proj-action--case" data-case-project="' + esc(p.title) + '">Use Case <span aria-hidden="true">↗</span></button>' : '') +
     '</div></div></article>';
 }
-function skillCatCard(c) {
-  return `<div class="floating-card skill-cat">
-    <div class="skill-head"><div class="ico">${c.icon}</div><h3>${esc(c.title)}</h3></div>
-    ${c.skills.map(([n,l])=>`<div class="skill-row" style="--w:${l}%"><div class="top"><span>${esc(n)}</span><span>${l}%</span></div><div class="bar"><div class="fill"></div></div></div>`).join("")}
-  </div>`;
-}
 function dlCard(d, index) {
   return `<a class="floating-card dl-card dl-card--${d.kind}" href="${d.file}" download>
     <span class="dl-index">0${index+1} / DOCUMENT</span>
@@ -407,7 +345,6 @@ function dlCard(d, index) {
   </a>`;
 }
 document.getElementById("devProjects").innerHTML = devProjects.map((p, i) => projCard(p, { featured: i === 0 })).join("");
-document.getElementById("skillsGrid").innerHTML = skillCategories.map(skillCatCard).join("");
 document.getElementById("experienceGrid").innerHTML = experience.map(p => projCard(p, { kind: "experience" })).join("");
 document.getElementById("downloadsGrid").innerHTML = downloads.map(dlCard).join("");
 
@@ -511,7 +448,7 @@ if ("IntersectionObserver" in window) {
     const activeLink = sectionNavLinks.find(link => link.hash === `#${visible.target.id}`);
     if (activeLink) moveNavIndicator(activeLink);
   }, { rootMargin: "-24% 0px -58% 0px", threshold: [0, .15, .35, .6] });
-  ["work","skills","experience","downloads","contact"].forEach(id => {
+  ["work","experience","downloads","contact"].forEach(id => {
     const section = document.getElementById(id);
     if (section) sectionObserver.observe(section);
   });
@@ -526,7 +463,7 @@ requestAnimationFrame(() => moveNavIndicator(sectionNavLinks[0]));
 
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const revealSelector = [
-  ".reveal", ".skill-row", ".floating-card", ".stat", ".tool",
+  ".reveal", ".floating-card", ".stat", ".tool",
   ".section-head", ".cm-case-item",
   ".contact-card", ".contact-form", ".cc-tile"
 ].join(", ");
@@ -534,7 +471,7 @@ const revealTargets = [...document.querySelectorAll(revealSelector)];
 revealTargets.forEach((el, index) => {
   el.classList.add("reveal");
   el.style.setProperty("--reveal-delay", `${Math.min(index % 6, 5) * 85}ms`);
-  if (el.matches(".section-head, .evidence-card, .skill-cat, .proj-card, .dl-card, .cm-case-item, .contact-card, .contact-form")) {
+  if (el.matches(".section-head, .evidence-card, .proj-card, .dl-card, .cm-case-item, .contact-card, .contact-form")) {
     el.classList.add(index % 2 ? "reveal-from-right" : "reveal-from-left");
   }
 });

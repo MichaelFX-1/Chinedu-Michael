@@ -3199,3 +3199,32 @@ body.cm-usecase-open{overflow:hidden}.cm-usecase-modal{position:fixed;z-index:20
 #achievements .achievements-intro-lead{max-width:680px;margin:1.5rem 0 .65rem;color:var(--fg);font-size:clamp(1.08rem,2vw,1.38rem);font-weight:650;line-height:1.5;letter-spacing:-.025em;}
 #achievements .achievements-intro-head:after{content:"";display:block;width:min(100%,720px);height:1px;margin-top:2rem;background:linear-gradient(90deg,color-mix(in srgb,var(--primary) 48%,transparent),color-mix(in srgb,var(--border) 60%,transparent),transparent);}
 @media(max-width:600px){#achievements .achievements-intro-head{margin-bottom:2.3rem;padding-bottom:1.25rem}#achievements .achievements-intro-kicker{gap:.5rem;font-size:.62rem;letter-spacing:.15em}#achievements .achievements-intro-kicker-index{font-size:.56rem;letter-spacing:.08em}#achievements .achievements-intro-title{font-size:clamp(2.65rem,13vw,4.1rem);line-height:1.02}#achievements .achievements-intro-lead{margin-top:1.1rem;font-size:1.04rem}}
+
+
+/* Achievement cards use the same visual preview frame as completed projects. */
+#achievements .pc-cover--preview{
+  position:relative;
+  display:block;
+  min-height:320px;
+  aspect-ratio:16 / 10;
+  padding:0;
+  overflow:hidden;
+  background:linear-gradient(145deg,#e8eef5,#cfd9e5);
+}
+#achievements .pc-cover--preview .project-preview-image{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:320px;
+  object-fit:contain;
+  object-position:center;
+  background:#e8eef5;
+}
+#achievements .pc-cover--preview .preview-category{
+  left:1rem;
+  bottom:1rem;
+}
+@media(max-width:640px){
+  #achievements .pc-cover--preview,
+  #achievements .pc-cover--preview .project-preview-image{min-height:260px}
+}

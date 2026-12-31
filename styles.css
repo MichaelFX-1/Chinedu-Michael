@@ -2716,21 +2716,28 @@ h1, h2, h3, h4 { letter-spacing: -.025em; }
   }
 }
 
-/* Hero identity tagline — secondary to the main name heading */
+/* Professional tagline: prominent, but always subordinate to the name heading */
 .hero-tagline {
-  max-width: 680px;
-  margin: -.25rem 0 1.5rem;
+  max-width: 720px;
+  margin: -.15rem 0 1.7rem;
   color: var(--fg);
-  font-size: clamp(1.05rem, 1.8vw, 1.45rem);
-  font-weight: 650;
-  line-height: 1.5;
-  letter-spacing: -.025em;
+  font-family: var(--font-body);
+  font-size: clamp(1.2rem, 2.05vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -.035em;
 }
 .hero-tagline span {
+  display: inline-block;
   color: var(--primary);
-  opacity: .72;
-  padding-inline: .18em;
+  opacity: .82;
+  padding-inline: .16em;
+  font-weight: 500;
 }
 @media (max-width: 600px) {
-  .hero-tagline { max-width: 34ch; font-size: clamp(1rem, 4.2vw, 1.2rem); }
+  .hero-tagline {
+    max-width: 35ch;
+    font-size: clamp(1.08rem, 4.6vw, 1.3rem);
+    line-height: 1.5;
+  }
 }

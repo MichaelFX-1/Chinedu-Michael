@@ -3186,3 +3186,16 @@ body.cm-usecase-open{overflow:hidden}.cm-usecase-modal{position:fixed;z-index:20
   #work .proj-card--featured .pc-cover--preview,
   #work .proj-card--featured .pc-cover--preview .project-preview-image{min-height:280px}
 }
+
+
+/* Achievements section: distinct editorial chapter following collaborations. */
+#experience .experience-intro-title .experience-title-connector{color:var(--muted);font-weight:400;font-style:normal;}
+#achievements .achievements-intro-head{position:relative;max-width:900px;margin:0 auto 3.25rem;padding:0 0 2rem;text-align:left;}
+#achievements .achievements-intro-kicker{display:flex;align-items:center;gap:.72rem;margin-bottom:1.25rem;color:var(--primary);font:800 .7rem/1.2 var(--font-body);letter-spacing:.2em;}
+#achievements .achievements-intro-kicker-line{display:inline-block;width:2.4rem;height:2px;border-radius:9px;background:var(--grad-primary);box-shadow:0 0 14px color-mix(in srgb,var(--primary) 45%,transparent);}
+#achievements .achievements-intro-kicker-index{margin-left:auto;color:var(--muted);font-size:.64rem;letter-spacing:.14em;}
+#achievements .achievements-intro-title{max-width:850px;margin:0;font:800 clamp(3rem,7.4vw,6.4rem)/.98 var(--font-body);letter-spacing:-.075em;text-wrap:balance;}
+#achievements .achievements-intro-title .grad{font-style:normal;}
+#achievements .achievements-intro-lead{max-width:680px;margin:1.5rem 0 .65rem;color:var(--fg);font-size:clamp(1.08rem,2vw,1.38rem);font-weight:650;line-height:1.5;letter-spacing:-.025em;}
+#achievements .achievements-intro-head:after{content:"";display:block;width:min(100%,720px);height:1px;margin-top:2rem;background:linear-gradient(90deg,color-mix(in srgb,var(--primary) 48%,transparent),color-mix(in srgb,var(--border) 60%,transparent),transparent);}
+@media(max-width:600px){#achievements .achievements-intro-head{margin-bottom:2.3rem;padding-bottom:1.25rem}#achievements .achievements-intro-kicker{gap:.5rem;font-size:.62rem;letter-spacing:.15em}#achievements .achievements-intro-kicker-index{font-size:.56rem;letter-spacing:.08em}#achievements .achievements-intro-title{font-size:clamp(2.65rem,13vw,4.1rem);line-height:1.02}#achievements .achievements-intro-lead{margin-top:1.1rem;font-size:1.04rem}}

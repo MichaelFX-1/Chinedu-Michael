@@ -53,7 +53,7 @@ tags:["HTML5","CSS3","JavaScript","Responsive UI"] },
 
 { title:"POW — Portfolio Template 2", subtitle:"Next-gen portfolio system", category:"PORTFOLIO SYSTEM", year:"2026",
 codeName:"pow2",
-previewImage:"https://image.thum.io/get/noanimate/maxAge/0/?url=https%3A%2F%2Fportfoliotemplate2-pow2.netlify.app%2F%3Fportfolio_preview%3D20261231-home", cover:"blue",
+previewImage:"https://image.thum.io/get/fullpage/wait/15/noanimate/maxAge/0/?url=https%3A%2F%2Fportfoliotemplate2-pow2.netlify.app%2F%3Fportfolio_preview%3D20261231-full-home", cover:"blue",
 description:"An evolution of the POW template: stronger typography system, motion primitives, and content modeling.",
 link:"https://portfoliotemplate2-pow2.netlify.app/", github:"https://github.com/MichaelFX-1/Portfolio-Template-2",
 tags:["HTML5","CSS3","TypeScript","Responsive UI"] },
@@ -175,7 +175,7 @@ const caseStudies = [
    ["HOW I SOLVED IT","Structured the site around work, skills, experience and contact, using reusable UI sections and responsive layout patterns."],
    ["RESULT / CURRENT STATE","The live professional portfolio, expanded in this edition with deeper project and experience structure.",true],
   ],links:["https://chinedumichael.netlify.app/","https://github.com/MichaelFX-1/Chinedu-Michael-Portfolio"]},
- {project:"Yhudee Collection",no:"05",summary:"Luxury retail storefront",
+ {project:"Yhudee Empire",no:"05",summary:"Luxury retail storefront",
   blocks:[
    ["USE CASE","A luxury e-commerce experience for timepieces, jewellery and accessories, designed around a long-form digital showroom."],
    ["MY ROLE","Frontend implementation of the storefront, catalogue interactions, shopping-bag behaviour and responsive presentation."],

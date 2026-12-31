@@ -2433,3 +2433,20 @@ h1, h2, h3, h4 { letter-spacing: -.025em; }
     opacity:0 !important;
   }
 }
+
+
+/* Final scanner correction: keep beam opacity constant so legacy
+   !important opacity declarations cannot suppress the travelling line. */
+.profile-photo-wrap .scan-line {
+  opacity:1 !important;
+  animation:portraitBeamTravelClean 3.4s linear infinite !important;
+}
+@keyframes portraitBeamTravelClean {
+  from { top:0; }
+  to { top:calc(100% - 4px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .profile-photo-wrap .scan-line {
+    animation:portraitBeamTravelClean 3.4s linear infinite !important;
+  }
+}

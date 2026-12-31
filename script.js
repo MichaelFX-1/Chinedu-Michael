@@ -103,18 +103,18 @@ const experience = [
 
 const achievements = [
   {
-    title: "PercorsoTech",
-    subtitle: "Frontend Development Training",
-    category: "PROFESSIONAL DEVELOPMENT",
-    year: "Sep 2025–Nov 2025",
+    title: "PercorsoTech — Web Development",
+    subtitle: "Certificate of Completion",
+    category: "CERTIFICATE OF COMPLETION",
+    year: "September 2025 – 18 December 2025",
     codeName: "percorso",
     cover: "dark",
-    description: "Completed a structured frontend development learning experience focused on practical web projects, foundational development skills, and real-world technology workflows.",
-    tags: ["Frontend Development", "Web Projects", "Training"],
-    link: "https://percorsotech.com/",
-    github: "https://www.linkedin.com/company/percorsotech/"
+    description: "Successfully completed PercorsoTech’s Web Development programme between September 2025 and 18 December 2025. This certificate recognises the completion of a focused period of web development training and practical learning, and marks an important milestone in my continued development as a frontend developer.",
+    tags: ["Web Development", "Certificate", "PercorsoTech"],
+    link: "https://photos.app.goo.gl/JHP9fre6ztBzcFsM8",
+    primaryActionLabel: "View Certificate ↗"
   }
-];
+];;
 
 
 
@@ -304,7 +304,7 @@ function projCard(p, opts = {}) {
   if (secondaryUrl) actions.push({label:"GitHub ↗",url:secondaryUrl});
   if (isLiveSite) actions.push({label:p.codeName === "quiz" ? "Play Quiz ↗" : "Live ↗",url:p.link});
   else if (!secondaryUrl && isSourceLink) actions.push({label:"GitHub ↗",url:p.link});
-  else if (!isSourceLink && p.link) actions.push({label:"Project ↗",url:p.link});
+  else if (!isSourceLink && p.link) actions.push({label:p.primaryActionLabel || "Project ↗",url:p.link});
   return '<article class="floating-card proj-card proj-card--template' + featured + '">' +
     coverBlock(p) +
     '<div class="pc-body"><div class="pc-meta-row"><div class="pc-meta">' + esc(p.year) + ' · ' + esc(p.category) + '</div>' +

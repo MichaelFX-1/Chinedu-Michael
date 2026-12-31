@@ -3129,3 +3129,16 @@ body.cm-usecase-open{overflow:hidden}.cm-usecase-modal{position:fixed;z-index:20
   #work .proj-card--featured .pc-cover--preview{min-height:280px}
   #work .proj-card--featured .pc-cover--preview .project-preview-image{min-height:280px}
 }
+
+
+/* The quiz app is a centered 600px game; zoom its preview to remove surrounding whitespace. */
+#work .project-preview-image--quiz{
+  width:200%;
+  max-width:none;
+  transform:translateX(-25%);
+  object-fit:cover;
+  object-position:center top;
+}
+#work .proj-card:hover .project-preview-image--quiz{
+  transform:translateX(-25%) scale(1.035);
+}

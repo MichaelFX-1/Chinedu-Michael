@@ -3088,3 +3088,44 @@ body.cm-usecase-open{overflow:hidden}.cm-usecase-modal{position:fixed;z-index:20
   #experience .experience-intro-title{font-size:clamp(2.65rem,13vw,4.1rem);line-height:1.02}
   #experience .experience-intro-lead{margin-top:1.1rem;font-size:1.04rem}
 }
+
+
+
+/* Project previews: larger, edge-to-edge hero captures with a consistent frame. */
+#work .pc-cover--preview{
+  min-height:300px;
+  aspect-ratio:16 / 10;
+  padding:0;
+  overflow:hidden;
+  background:#e8eef5;
+}
+#work .pc-cover--preview .project-preview-image{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:300px;
+  object-fit:cover;
+  object-position:top center;
+}
+#work .proj-card--featured .pc-cover--preview{
+  min-height:480px;
+  aspect-ratio:auto;
+}
+#work .proj-card--featured .pc-cover--preview .project-preview-image{
+  min-height:480px;
+}
+#work .pc-cover--preview .preview-category{
+  left:1rem;
+  bottom:1rem;
+  box-shadow:0 8px 24px rgba(8,20,36,.16);
+}
+@media(max-width:960px){
+  #work .proj-card--featured .pc-cover--preview{min-height:320px}
+  #work .proj-card--featured .pc-cover--preview .project-preview-image{min-height:320px}
+}
+@media(max-width:640px){
+  #work .pc-cover--preview{min-height:260px}
+  #work .pc-cover--preview .project-preview-image{min-height:260px}
+  #work .proj-card--featured .pc-cover--preview{min-height:280px}
+  #work .proj-card--featured .pc-cover--preview .project-preview-image{min-height:280px}
+}

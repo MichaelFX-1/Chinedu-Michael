@@ -5,7 +5,8 @@
 const devProjects = [
 
 { title:"Lydia Luxury Apparel", subtitle:"Luxury fashion redefined", category:"E.COMMERCE", year:"2026",
-codeName:"lydia", cover:"amber",
+codeName:"lydia",
+previewImage:"https://image.thum.io/get/noanimate/maxAge/0/?url=https%3A%2F%2Flydiaapparel.netlify.app%2F%3Fportfolio_preview%3D20261231-home", cover:"amber",
 description:"A high-end fashion storefront with editorial product pages, polished interactions, and a conversion-focused checkout flow.",
 link:"https://lydiaapparel.netlify.app/", github:"https://github.com/MichaelFX-1/Lydia-Apparel",
 tags:["HTML5","CSS3","JavaScript","Responsive UI"] },
@@ -37,7 +38,8 @@ link:"https://chinedumichael.netlify.app/", github:"https://github.com/MichaelFX
 tags:["HTML5","CSS3","JavaScript"] },
 
 { title:"Yhudee Empire", subtitle:"Timeless elegance, luxury redefined", category:"E.COMMERCE / LUXURY", year:"2026",
-codeName:"yhudee", cover:"amber",
+codeName:"yhudee",
+previewImage:"https://image.thum.io/get/noanimate/maxAge/0/?url=https%3A%2F%2Fyhudeecollection.netlify.app%2F%3Fportfolio_preview%3D20261231-home", cover:"amber",
 description:"Boutique luxury accessories storefront with cinematic hero, product reveal animations, and minimal navigation.",
 link:"https://yhudeecollection.netlify.app/", github:"https://github.com/MichaelFX-1/Yhudee-Empire",
 tags:["HTML5","CSS3","JavaScript"] },

@@ -264,27 +264,6 @@ useCaseModal.addEventListener("click", event => {
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !useCaseModal.hidden) closeProjectUseCase();
 });
-const downloads = [
-  {
-    title:"Frontend Developer Portfolio",
-    eyebrow:"SELECTED WORK · PDF",
-    description:"A focused presentation of deployed websites, interactive applications, project decisions and practical frontend work.",
-    icon:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5.5h16l8 8v29H12a4 4 0 0 1-4-4v-29a4 4 0 0 1 4-4Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M28 5.5v9h8M15 23h17M15 29h17M15 35h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m5 16 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    action:"Explore the portfolio document",
-    file:"/chinedu-michael-portfolio/downloads/Chinedu Michael Portfolio.pdf",
-    kind:"portfolio"
-  },
-  {
-    title:"Frontend Developer CV",
-    eyebrow:"PROFESSIONAL PROFILE · PDF",
-    description:"A concise recruiter-ready overview of frontend capabilities, relevant experience, technical strengths and professional direction.",
-    icon:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="19" cy="19" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.5 31c1.5-4.2 4-6.2 6.5-6.2s5 2 6.5 6.2M29 17h6M29 23h6M29 29h6M13 36h22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
-    action:"View the professional CV",
-    file:"/chinedu-michael-portfolio/downloads/Chinedu Michael C.V (1).pdf",
-    kind:"cv"
-  }
-];
-
 /* =================== Renderers =================== */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -334,19 +313,8 @@ function projCard(p, opts = {}) {
     (caseStudy ? '<button type="button" class="proj-action proj-action--case" data-case-project="' + esc(p.title) + '">Use Case <span aria-hidden="true">↗</span></button>' : '') +
     '</div></div></article>';
 }
-function dlCard(d, index) {
-  return `<a class="floating-card dl-card dl-card--${d.kind}" href="${d.file}" download>
-    <span class="dl-index">0${index+1} / DOCUMENT</span>
-    <div class="dl-ico">${d.icon}</div>
-    <span class="dl-eyebrow">${esc(d.eyebrow)}</span>
-    <h3>${esc(d.title)}</h3>
-    <p>${esc(d.description)}</p>
-    <span class="dl-meta"><span>${esc(d.action)}</span><span class="dl-arrow" aria-hidden="true">↗</span></span>
-  </a>`;
-}
 document.getElementById("devProjects").innerHTML = devProjects.map((p, i) => projCard(p, { featured: i === 0 })).join("");
 document.getElementById("experienceGrid").innerHTML = experience.map(p => projCard(p, { kind: "experience" })).join("");
-document.getElementById("downloadsGrid").innerHTML = downloads.map(dlCard).join("");
 
 /* Independent sliding liquid-glass selector for each project's action rail. */
 document.querySelectorAll("[data-liquid-actions]").forEach(group => {
@@ -448,7 +416,7 @@ if ("IntersectionObserver" in window) {
     const activeLink = sectionNavLinks.find(link => link.hash === `#${visible.target.id}`);
     if (activeLink) moveNavIndicator(activeLink);
   }, { rootMargin: "-24% 0px -58% 0px", threshold: [0, .15, .35, .6] });
-  ["work","experience","downloads","contact"].forEach(id => {
+  ["work","experience","contact"].forEach(id => {
     const section = document.getElementById(id);
     if (section) sectionObserver.observe(section);
   });

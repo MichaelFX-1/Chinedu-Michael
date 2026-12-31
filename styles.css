@@ -2729,11 +2729,12 @@ h1, h2, h3, h4 { letter-spacing: -.025em; }
   margin: 0 0 1.8rem;
   color: var(--fg);
   font-family: var(--font-body);
-  font-size: clamp(1.12rem, 2vw, 1.55rem);
-  font-weight: 750;
-  line-height: 1.45;
-  letter-spacing: -.035em;
+  font-size: clamp(1.2rem, 2.25vw, 1.72rem);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -.04em;
   text-wrap: pretty;
+  text-shadow: 0 0 24px color-mix(in srgb, var(--primary) 18%, transparent);
 }
 #hero .hero-identity-item {
   display: inline;

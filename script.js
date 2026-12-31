@@ -103,29 +103,29 @@ const experience = [
 
 const achievements = [
   {
-    title: "PercorsoTech — Web Development",
-    subtitle: "Certificate of Completion",
-    category: "CERTIFICATE OF COMPLETION",
-    year: "September 2025 – 18 December 2025",
-    codeName: "percorso",
+    title: "Frontend Development Completion",
+    subtitle: "PercorsoTech Web Development Programme",
+    category: "LEARNING MILESTONE",
+    year: "September – December 2025",
+    codeName: "frontend-completion",
+    cover: "blue",
+    description: "Completed a structured web development programme with PercorsoTech from September 2025 to 18 December 2025. This milestone marks the completion of a focused period of frontend learning and practical development, strengthening my foundation in building for the web.",
+    tags: ["Frontend Development", "Programme Completed", "PercorsoTech"]
+  },
+  {
+    title: "PercorsoTech — Certificate of Completion",
+    subtitle: "Web Development · Issued 18 December 2025",
+    category: "CERTIFICATE",
+    year: "18 December 2025",
+    codeName: "percorso-certificate",
     cover: "dark",
-    description: "Successfully completed PercorsoTech’s Web Development programme between September 2025 and 18 December 2025. This certificate recognises the completion of a focused period of web development training and practical learning, and marks an important milestone in my continued development as a frontend developer.",
-    tags: ["Web Development", "Certificate", "PercorsoTech"],
+    previewImage: "https://image.thum.io/get/width/1440/crop/1000/wait/5/noanimate/https://photos.app.goo.gl/JHP9fre6ztBzcFsM8",
+    description: "The certificate issued on completion of the PercorsoTech Web Development programme. Open the certificate to view the original document.",
+    tags: ["Certificate of Completion", "Web Development", "PercorsoTech"],
     link: "https://photos.app.goo.gl/JHP9fre6ztBzcFsM8",
     primaryActionLabel: "View Certificate ↗"
   }
-];;
-
-
-
-
-
-
-
-
-
-
-
+];
 
 /* Standalone case-study accordion. No libraries or framework required. */
 const caseStudies = [
@@ -274,22 +274,23 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
   Matches the template: traffic-light dots, code snippet, big title + subtitle. */
 function coverBlock(p) {
   const hasLivePreview = /^https?:\/\//i.test(p.link) && /\.netlify\.app(?:\/|$)/i.test(p.link);
-  const previewUrl = hasLivePreview
+  const hasCustomPreview = Boolean(p.previewImage);
+  const hasPreview = hasCustomPreview || hasLivePreview;
+  const previewUrl = hasCustomPreview ? p.previewImage : (hasLivePreview
     ? `https://image.thum.io/get/width/1440/crop/1000/wait/5/noanimate/${p.link}`
-    : "";
-  return `<div class="pc-cover pc-cover--preview${hasLivePreview ? " has-preview" : " preview-unavailable"}">
-    ${hasLivePreview
-      ? `<img class="project-preview-image${p.codeName === "quiz" ? " project-preview-image--quiz" : ""}" src="${esc(previewUrl)}" alt="Live website preview of ${esc(p.title)}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.pc-cover').classList.add('preview-unavailable');this.remove();">`
+    : "");
+  return `<div class="pc-cover pc-cover--preview${hasPreview ? " has-preview" : " preview-unavailable"}">
+    ${hasPreview
+      ? `<img class="project-preview-image${p.codeName === "quiz" ? " project-preview-image--quiz" : ""}" src="${esc(previewUrl)}" alt="${esc(p.title)} preview" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.pc-cover').classList.add('preview-unavailable');this.remove();">`
       : ""}
-    <div class="preview-fallback" aria-label="Website preview unavailable">
-      <span class="preview-fallback-label">${hasLivePreview ? "LIVE WEBSITE PREVIEW" : "PROJECT / ENGAGEMENT"}</span>
+    <div class="preview-fallback" aria-label="Preview unavailable">
+      <span class="preview-fallback-label">${hasPreview ? (hasCustomPreview ? "CERTIFICATE PREVIEW" : "LIVE WEBSITE PREVIEW") : "ACHIEVEMENT"}</span>
       <strong>${esc(p.title)}</strong>
-      <span>${hasLivePreview ? "Preview could not be loaded" : esc(p.subtitle)}</span>
+      <span>${hasPreview ? "Preview could not be loaded" : esc(p.subtitle)}</span>
     </div>
     <span class="preview-category">${esc(p.category)}</span>
   </div>`;
 }
-
 
 
 

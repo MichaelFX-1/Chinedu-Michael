@@ -53,7 +53,7 @@ tags:["HTML5","CSS3","JavaScript","Responsive UI"] },
 
 { title:"POW — Portfolio Template 2", subtitle:"Next-gen portfolio system", category:"PORTFOLIO SYSTEM", year:"2026",
 codeName:"pow2",
-previewImage:"https://image.thum.io/get/fullpage/wait/15/noanimate/maxAge/0/?url=https%3A%2F%2Fportfoliotemplate2-pow2.netlify.app%2F%3Fportfolio_preview%3D20261231-full-home", cover:"blue",
+previewImage:"https://image.thum.io/get/fullpage/viewportWidth/1440/width/1440/wait/15/noanimate/maxAge/0/?url=https%3A%2F%2Fportfoliotemplate2-pow2.netlify.app%2F%3Fportfolio_preview%3D20261231-full-home", cover:"blue",
 description:"An evolution of the POW template: stronger typography system, motion primitives, and content modeling.",
 link:"https://portfoliotemplate2-pow2.netlify.app/", github:"https://github.com/MichaelFX-1/Portfolio-Template-2",
 tags:["HTML5","CSS3","TypeScript","Responsive UI"] },

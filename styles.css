@@ -2942,3 +2942,11 @@ body.cm-usecase-open{overflow:hidden}.cm-usecase-modal{position:fixed;z-index:20
 @media(prefers-reduced-motion:reduce){
   #hero .hero-document-actions .btn-download{transition:none}
 }
+
+
+/* Clear vertical hierarchy between hero identity chips and action controls. */
+#hero .hero-identity-tagline{margin-bottom:0 !important;}
+#hero .hero-action-groups{margin-top:2.55rem;padding-top:1.55rem;border-top:1px solid rgba(105,145,185,.28);}
+[data-theme="dark"] #hero .hero-action-groups{border-top-color:rgba(185,215,245,.2);}
+@media(max-width:900px){#hero .hero-action-groups{margin-top:2.1rem;padding-top:1.35rem;}}
+@media(max-width:600px){#hero .hero-action-groups{margin-top:1.85rem;padding-top:1.15rem;}}

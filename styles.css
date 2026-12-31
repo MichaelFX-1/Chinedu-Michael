@@ -2483,3 +2483,147 @@ h1, h2, h3, h4 { letter-spacing: -.025em; }
   color:#102a4c !important;
   -webkit-text-fill-color:#102a4c !important;
 }
+
+
+/* =========================================================
+   FINAL VISUAL POLISH — defined theme switch + restrained button depth
+   ========================================================= */
+
+/* The switch needs a visible silhouette against the light navbar,
+   while retaining the existing thumb-only interaction and dimensions. */
+#themeToggle {
+  position:relative !important;
+  border:1px solid rgba(16,42,76,.24) !important;
+  border-radius:999px !important;
+  background:linear-gradient(145deg,#ffffff 0%,#f0f5fb 100%) !important;
+  box-shadow:
+    0 5px 13px rgba(16,42,76,.13),
+    0 1px 3px rgba(16,42,76,.09),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(16,42,76,.045) !important;
+  transition:box-shadow .22s ease,border-color .22s ease,background .22s ease !important;
+}
+#themeToggle:hover {
+  border-color:rgba(16,42,76,.36) !important;
+  box-shadow:
+    0 7px 17px rgba(16,42,76,.17),
+    0 2px 4px rgba(16,42,76,.08),
+    inset 0 1px 0 rgba(255,255,255,.98) !important;
+}
+#themeToggle .theme-toggle-track {
+  border-radius:inherit !important;
+  box-shadow:
+    inset 1px 2px 4px rgba(16,42,76,.12),
+    inset -1px -1px 3px rgba(255,255,255,.82) !important;
+}
+#themeToggle .theme-toggle-thumb {
+  box-shadow:
+    0 2px 5px rgba(10,28,48,.22),
+    0 1px 2px rgba(10,28,48,.12),
+    inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+[data-theme="dark"] #themeToggle {
+  border-color:rgba(164,199,232,.3) !important;
+  background:linear-gradient(145deg,#1a2b40 0%,#101d2d 100%) !important;
+  box-shadow:
+    0 6px 17px rgba(0,0,0,.34),
+    0 1px 3px rgba(0,0,0,.24),
+    inset 0 1px 0 rgba(255,255,255,.1),
+    inset 0 -1px 0 rgba(0,0,0,.2) !important;
+}
+[data-theme="dark"] #themeToggle:hover {
+  border-color:rgba(174,211,245,.44) !important;
+  box-shadow:
+    0 8px 20px rgba(0,0,0,.4),
+    0 2px 5px rgba(0,0,0,.2),
+    inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+[data-theme="dark"] #themeToggle .theme-toggle-track {
+  box-shadow:
+    inset 2px 2px 5px rgba(0,0,0,.28),
+    inset -1px -1px 3px rgba(255,255,255,.055) !important;
+}
+[data-theme="dark"] #themeToggle .theme-toggle-thumb {
+  box-shadow:
+    0 2px 7px rgba(0,0,0,.42),
+    inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+
+/* Shared, low-noise elevation for primary actions and custom controls.
+   Keep each control's existing colour, dimensions and interaction intact. */
+.btn-primary,
+.btn-outline,
+.btn-accent,
+.btn-dark,
+#navLinks > a.nav-cta,
+#contact .contact-card .cc-actions > a.cc-btn-primary,
+#contact .contact-card .cc-actions > a.cc-btn-ghost,
+.contact-form button[type="submit"],
+.service-select-trigger {
+  box-shadow:
+    0 5px 12px rgba(16,42,76,.11),
+    0 1px 2px rgba(16,42,76,.08),
+    inset 0 1px 0 rgba(255,255,255,.22) !important;
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    background-color .2s ease,
+    border-color .2s ease,
+    color .2s ease !important;
+}
+.btn-primary:hover,
+.btn-outline:hover,
+.btn-accent:hover,
+.btn-dark:hover,
+#navLinks > a.nav-cta:hover,
+#contact .contact-card .cc-actions > a.cc-btn-primary:hover,
+#contact .contact-card .cc-actions > a.cc-btn-ghost:hover,
+.contact-form button[type="submit"]:hover,
+.service-select-trigger:hover {
+  box-shadow:
+    0 9px 19px rgba(16,42,76,.16),
+    0 3px 6px rgba(16,42,76,.08),
+    inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+.btn-primary:active,
+.btn-outline:active,
+.btn-accent:active,
+.btn-dark:active,
+#navLinks > a.nav-cta:active,
+#contact .contact-card .cc-actions > a.cc-btn-primary:active,
+#contact .contact-card .cc-actions > a.cc-btn-ghost:active,
+.contact-form button[type="submit"]:active,
+.service-select-trigger:active {
+  box-shadow:
+    0 2px 5px rgba(16,42,76,.12),
+    inset 0 1px 2px rgba(16,42,76,.08) !important;
+  transform:translateY(1px) !important;
+}
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .btn-outline,
+[data-theme="dark"] .btn-accent,
+[data-theme="dark"] .btn-dark,
+[data-theme="dark"] #navLinks > a.nav-cta,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-primary,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-ghost,
+[data-theme="dark"] .contact-form button[type="submit"],
+[data-theme="dark"] .service-select-trigger {
+  box-shadow:
+    0 6px 15px rgba(0,0,0,.27),
+    0 1px 3px rgba(0,0,0,.2),
+    inset 0 1px 0 rgba(255,255,255,.13) !important;
+}
+[data-theme="dark"] .btn-primary:hover,
+[data-theme="dark"] .btn-outline:hover,
+[data-theme="dark"] .btn-accent:hover,
+[data-theme="dark"] .btn-dark:hover,
+[data-theme="dark"] #navLinks > a.nav-cta:hover,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-primary:hover,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-ghost:hover,
+[data-theme="dark"] .contact-form button[type="submit"]:hover,
+[data-theme="dark"] .service-select-trigger:hover {
+  box-shadow:
+    0 9px 21px rgba(0,0,0,.34),
+    0 3px 6px rgba(0,0,0,.2),
+    inset 0 1px 0 rgba(255,255,255,.16) !important;
+}

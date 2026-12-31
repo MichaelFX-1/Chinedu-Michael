@@ -3739,3 +3739,269 @@ body {
 @media(prefers-reduced-motion:reduce) {
   :where(.floating-card,.stat,.tool,.hl,.evidence-card,.stack-panel,.proj-card,.skill-cat,.dl-card,.t-card,.contact-card,.cm-case-item,.cm-case-panel,.cc-tile) { transition:none !important; }
 }
+
+
+/* ============================================================
+   FULL-BLEED LIQUID GLASS OVERRIDE — FINAL MATERIAL PASS
+   Each complete section becomes a visible glass object, not merely
+   a subtle backdrop around its inner container.
+   ============================================================ */
+:root {
+  --water-blue: rgba(95,184,255,.34);
+  --water-cyan: rgba(91,226,231,.24);
+  --crystal-white: rgba(255,255,255,.92);
+}
+html,body { min-height:100%; }
+body {
+  background-color:#eaf5ff !important;
+  background-image:
+    radial-gradient(ellipse 58% 34% at 8% 4%,rgba(91,174,255,.42),transparent 72%),
+    radial-gradient(ellipse 48% 34% at 94% 18%,rgba(78,218,230,.32),transparent 72%),
+    radial-gradient(ellipse 60% 42% at 48% 52%,rgba(135,164,255,.24),transparent 72%),
+    radial-gradient(ellipse 46% 38% at 12% 90%,rgba(95,220,205,.28),transparent 72%),
+    radial-gradient(ellipse 42% 32% at 100% 100%,rgba(110,171,255,.26),transparent 72%) !important;
+  background-attachment:fixed !important;
+}
+[data-theme="dark"] body {
+  background-color:#061322 !important;
+  background-image:
+    radial-gradient(ellipse 58% 34% at 8% 4%,rgba(13,116,202,.44),transparent 72%),
+    radial-gradient(ellipse 48% 34% at 94% 18%,rgba(9,157,171,.30),transparent 72%),
+    radial-gradient(ellipse 60% 42% at 48% 52%,rgba(56,73,177,.30),transparent 72%),
+    radial-gradient(ellipse 46% 38% at 12% 90%,rgba(8,140,130,.24),transparent 72%),
+    radial-gradient(ellipse 42% 32% at 100% 100%,rgba(31,106,185,.28),transparent 72%) !important;
+  background-attachment:fixed !important;
+}
+
+/* Every primary section is now a full glass panel in the page flow. */
+body > .section, main > .section, #hero.section, #work.section,
+#about.section, #evidence.section, #skills.section, #experience.section,
+#downloads.section, #contact.section {
+  position:relative !important;
+  isolation:isolate !important;
+  width:min(1320px,calc(100% - 56px)) !important;
+  max-width:1320px !important;
+  margin:clamp(30px,5vw,76px) auto !important;
+  padding:clamp(24px,3.4vw,48px) !important;
+  overflow:hidden !important;
+  border-radius:clamp(30px,4vw,54px) !important;
+  border:1.5px solid rgba(255,255,255,.88) !important;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.70) 0%,rgba(255,255,255,.34) 18%,rgba(255,255,255,.16) 48%,rgba(255,255,255,.34) 78%,rgba(255,255,255,.54) 100%),
+    linear-gradient(35deg,rgba(104,190,255,.22),rgba(255,255,255,.02) 45%,rgba(103,229,228,.18)) !important;
+  -webkit-backdrop-filter:blur(42px) saturate(205%) contrast(1.08) !important;
+  backdrop-filter:blur(42px) saturate(205%) contrast(1.08) !important;
+  box-shadow:
+    0 42px 110px rgba(39,91,143,.22),
+    0 16px 38px rgba(56,122,176,.13),
+    inset 0 2px 0 rgba(255,255,255,.98),
+    inset 0 -2px 0 rgba(255,255,255,.48),
+    inset 2px 0 0 rgba(255,255,255,.58),
+    inset -2px 0 0 rgba(255,255,255,.40) !important;
+}
+body > .section::before, main > .section::before,
+#hero.section::before,#work.section::before,#about.section::before,
+#evidence.section::before,#skills.section::before,#experience.section::before,
+#downloads.section::before,#contact.section::before {
+  content:"" !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:0 !important;
+  pointer-events:none !important;
+  border-radius:inherit !important;
+  background:
+    radial-gradient(ellipse 70% 28% at 8% 0%,rgba(255,255,255,.98),transparent 70%),
+    radial-gradient(ellipse 42% 34% at 100% 8%,rgba(255,255,255,.60),transparent 72%),
+    radial-gradient(ellipse 60% 30% at 48% 100%,rgba(123,221,255,.22),transparent 70%),
+    linear-gradient(112deg,rgba(255,255,255,.36),transparent 28%,transparent 68%,rgba(255,255,255,.28)) !important;
+  opacity:1 !important;
+}
+body > .section::after, main > .section::after,
+#hero.section::after,#work.section::after,#about.section::after,
+#evidence.section::after,#skills.section::after,#experience.section::after,
+#downloads.section::after,#contact.section::after {
+  content:"" !important;
+  position:absolute !important;
+  inset:2px !important;
+  z-index:0 !important;
+  pointer-events:none !important;
+  border-radius:inherit !important;
+  border:1px solid rgba(255,255,255,.48) !important;
+  box-shadow:inset 0 0 54px rgba(255,255,255,.20),inset 0 2px 0 rgba(255,255,255,.64) !important;
+}
+/* Remove nested panel treatment: one large, coherent glass stage per section. */
+.section > .container {
+  position:relative !important;
+  z-index:1 !important;
+  width:100% !important;
+  max-width:none !important;
+  padding:clamp(8px,1.4vw,20px) !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+}
+.section > .container::before,.section > .container::after { content:none !important; }
+.section > .container > * { position:relative; z-index:1; }
+[data-theme="dark"] body > .section,
+[data-theme="dark"] main > .section,
+[data-theme="dark"] #hero.section,[data-theme="dark"] #work.section,
+[data-theme="dark"] #about.section,[data-theme="dark"] #evidence.section,
+[data-theme="dark"] #skills.section,[data-theme="dark"] #experience.section,
+[data-theme="dark"] #downloads.section,[data-theme="dark"] #contact.section {
+  border-color:rgba(221,244,255,.52) !important;
+  background:
+    linear-gradient(145deg,rgba(131,181,219,.36),rgba(64,107,145,.22) 20%,rgba(12,37,61,.42) 52%,rgba(84,145,186,.25) 82%,rgba(148,195,226,.30)),
+    linear-gradient(35deg,rgba(29,137,199,.22),rgba(9,27,48,.18) 50%,rgba(20,166,174,.16)) !important;
+  box-shadow:
+    0 46px 120px rgba(0,0,0,.48),
+    0 18px 42px rgba(0,0,0,.30),
+    inset 0 2px 0 rgba(246,252,255,.66),
+    inset 0 -2px 0 rgba(214,241,255,.18),
+    inset 2px 0 0 rgba(230,246,255,.28),
+    inset -2px 0 0 rgba(230,246,255,.20) !important;
+}
+[data-theme="dark"] body > .section::before,
+[data-theme="dark"] main > .section::before,
+[data-theme="dark"] #hero.section::before,[data-theme="dark"] #work.section::before,
+[data-theme="dark"] #about.section::before,[data-theme="dark"] #evidence.section::before,
+[data-theme="dark"] #skills.section::before,[data-theme="dark"] #experience.section::before,
+[data-theme="dark"] #downloads.section::before,[data-theme="dark"] #contact.section::before {
+  background:
+    radial-gradient(ellipse 70% 28% at 8% 0%,rgba(241,250,255,.46),transparent 70%),
+    radial-gradient(ellipse 42% 34% at 100% 8%,rgba(142,210,244,.28),transparent 72%),
+    radial-gradient(ellipse 60% 30% at 48% 100%,rgba(61,188,219,.16),transparent 70%),
+    linear-gradient(112deg,rgba(226,245,255,.16),transparent 28%,transparent 68%,rgba(190,231,255,.12)) !important;
+}
+
+/* Case studies are structurally separate from .section; give them equal weight. */
+#case-studies.cm-case-studies {
+  position:relative !important;
+  isolation:isolate !important;
+  width:min(1320px,calc(100% - 56px)) !important;
+  max-width:1320px !important;
+  margin:clamp(30px,5vw,76px) auto !important;
+  padding:clamp(28px,3.8vw,54px) !important;
+  overflow:hidden !important;
+  border-radius:clamp(30px,4vw,54px) !important;
+  border:1.5px solid rgba(255,255,255,.88) !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.70),rgba(255,255,255,.26) 48%,rgba(106,216,230,.20)) !important;
+  -webkit-backdrop-filter:blur(42px) saturate(205%) !important;
+  backdrop-filter:blur(42px) saturate(205%) !important;
+  box-shadow:0 42px 110px rgba(39,91,143,.22),inset 0 2px 0 rgba(255,255,255,.98),inset 0 -2px 0 rgba(255,255,255,.42) !important;
+}
+#case-studies.cm-case-studies::before {
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(ellipse 70% 28% at 8% 0%,rgba(255,255,255,.98),transparent 70%),radial-gradient(ellipse 42% 34% at 100% 8%,rgba(255,255,255,.58),transparent 72%),linear-gradient(112deg,rgba(255,255,255,.32),transparent 55%,rgba(255,255,255,.24));
+}
+#case-studies .cm-case-container {position:relative;z-index:1;max-width:none !important;}
+[data-theme="dark"] #case-studies.cm-case-studies {
+  border-color:rgba(221,244,255,.52) !important;
+  background:linear-gradient(145deg,rgba(131,181,219,.36),rgba(36,73,105,.24) 50%,rgba(14,43,65,.44)) !important;
+  box-shadow:0 46px 120px rgba(0,0,0,.48),inset 0 2px 0 rgba(246,252,255,.62),inset 0 -2px 0 rgba(214,241,255,.18) !important;
+}
+[data-theme="dark"] #case-studies.cm-case-studies::before {
+  background:radial-gradient(ellipse 70% 28% at 8% 0%,rgba(241,250,255,.42),transparent 70%),radial-gradient(ellipse 42% 34% at 100% 8%,rgba(142,210,244,.24),transparent 72%),linear-gradient(112deg,rgba(226,245,255,.14),transparent 55%,rgba(190,231,255,.12));
+}
+
+/* A more obvious optical-glass finish on every content component. */
+.section :is(.floating-card,.stat,.tool,.hl,.evidence-card,.stack-panel,.proj-card,
+.skill-cat,.dl-card,.t-card,.contact-card,.cc-tile,.profile-frame,.web3-badge,
+.code-float,.about-facts>div,.service-select-trigger,.service-select-menu),
+#case-studies :is(.cm-case-item,.cm-case-panel,.cm-case-trigger,.cm-case-summary) {
+  border:1.5px solid rgba(255,255,255,.92) !important;
+  border-radius:28px !important;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.30) 30%,rgba(255,255,255,.13) 62%,rgba(255,255,255,.42)),
+    linear-gradient(35deg,rgba(105,192,255,.17),transparent 50%,rgba(97,222,222,.14)) !important;
+  -webkit-backdrop-filter:blur(30px) saturate(205%) !important;
+  backdrop-filter:blur(30px) saturate(205%) !important;
+  box-shadow:0 28px 62px rgba(34,82,132,.18),0 8px 22px rgba(34,82,132,.10),inset 0 2px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(255,255,255,.50),inset 2px 0 0 rgba(255,255,255,.55) !important;
+}
+[data-theme="dark"] .section :is(.floating-card,.stat,.tool,.hl,.evidence-card,.stack-panel,.proj-card,
+.skill-cat,.dl-card,.t-card,.contact-card,.cc-tile,.profile-frame,.web3-badge,
+.code-float,.about-facts>div,.service-select-trigger,.service-select-menu),
+[data-theme="dark"] #case-studies :is(.cm-case-item,.cm-case-panel,.cm-case-trigger,.cm-case-summary) {
+  border-color:rgba(224,244,255,.48) !important;
+  background:linear-gradient(145deg,rgba(134,183,219,.38),rgba(55,93,128,.24) 34%,rgba(11,34,56,.48) 70%,rgba(110,164,199,.26)) !important;
+  box-shadow:0 30px 68px rgba(0,0,0,.42),0 9px 24px rgba(0,0,0,.24),inset 0 2px 0 rgba(244,251,255,.62),inset 0 -1px 0 rgba(214,240,255,.18),inset 2px 0 0 rgba(230,246,255,.26) !important;
+}
+.section :is(.floating-card,.stat,.tool,.hl,.evidence-card,.stack-panel,.proj-card,
+.skill-cat,.dl-card,.t-card,.contact-card,.cc-tile,.profile-frame,.web3-badge,
+.code-float,.about-facts>div),
+#case-studies :is(.cm-case-item,.cm-case-panel) {
+  overflow:hidden !important;
+  transform:translateZ(0);
+  transition:transform .42s cubic-bezier(.18,.82,.22,1),box-shadow .42s,border-color .42s !important;
+}
+.section :is(.floating-card,.stat,.tool,.hl,.evidence-card,.stack-panel,.proj-card,
+.skill-cat,.dl-card,.t-card,.contact-card,.cc-tile):hover,
+#case-studies :is(.cm-case-item,.cm-case-panel):hover {
+  transform:translateY(-9px) perspective(1100px) rotateX(1.4deg) !important;
+  border-color:#fff !important;
+  box-shadow:0 40px 86px rgba(34,82,132,.26),0 12px 30px rgba(34,82,132,.16),inset 0 2px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.58) !important;
+}
+[data-theme="dark"] .section :is(.floating-card,.stat,.tool,.hl,.evidence-card,.stack-panel,.proj-card,
+.skill-cat,.dl-card,.t-card,.contact-card,.cc-tile):hover,
+[data-theme="dark"] #case-studies :is(.cm-case-item,.cm-case-panel):hover {
+  border-color:rgba(245,252,255,.76) !important;
+  box-shadow:0 42px 90px rgba(0,0,0,.54),0 12px 30px rgba(0,0,0,.30),inset 0 2px 0 rgba(248,253,255,.68) !important;
+}
+
+/* Section headings and every small control sit above the reflective layer. */
+.section-head,.about-sticky,.about-body,.contact-form,.cm-case-heading,.cm-case-list {position:relative;z-index:2;}
+.section :is(.badge,.tag,.btn-primary,.btn-outline,.btn-dark,.theme-toggle,.service-select-trigger),
+#case-studies :is(.cm-case-badge,.cm-case-trigger) {
+  border:1px solid rgba(255,255,255,.86) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(190%) !important;
+  backdrop-filter:blur(22px) saturate(190%) !important;
+  box-shadow:0 12px 28px rgba(35,85,135,.14),inset 0 1.5px 0 rgba(255,255,255,.96),inset 0 -1px 0 rgba(255,255,255,.36) !important;
+}
+.section .contact-form :is(input,select,textarea) {
+  border:1.5px solid rgba(255,255,255,.90) !important;
+  border-radius:20px !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.34)) !important;
+  box-shadow:inset 0 4px 14px rgba(45,91,132,.12),inset 0 1px 0 rgba(255,255,255,.96),0 8px 22px rgba(35,78,120,.08) !important;
+  -webkit-backdrop-filter:blur(20px) saturate(190%) !important;
+  backdrop-filter:blur(20px) saturate(190%) !important;
+}
+[data-theme="dark"] .section .contact-form :is(input,select,textarea) {
+  background:linear-gradient(145deg,rgba(118,167,205,.30),rgba(13,35,57,.58)) !important;
+  border-color:rgba(224,244,255,.40) !important;
+  box-shadow:inset 0 4px 14px rgba(0,0,0,.26),inset 0 1px 0 rgba(244,251,255,.28) !important;
+}
+@media(max-width:760px) {
+  body > .section,main > .section,#hero.section,#work.section,#about.section,
+  #evidence.section,#skills.section,#experience.section,#downloads.section,#contact.section {
+    width:calc(100% - 24px) !important;
+    margin:24px auto !important;
+    padding:16px !important;
+    border-radius:26px !important;
+  }
+  #case-studies.cm-case-studies {
+    width:calc(100% - 24px) !important;
+    margin:24px auto !important;
+    padding:18px !important;
+    border-radius:26px !important;
+  }
+  .section > .container {padding:4px !important;}
+  .section :is(.floating-card,.stat,.tool,.hl,.evidence-card,.stack-panel,.proj-card,.skill-cat,.dl-card,.t-card,.contact-card,.cc-tile),
+  #case-studies :is(.cm-case-item,.cm-case-panel) {border-radius:21px !important;}
+}
+@media(max-width:480px) {
+  body > .section,main > .section,#hero.section,#work.section,#about.section,
+  #evidence.section,#skills.section,#experience.section,#downloads.section,#contact.section {
+    width:calc(100% - 16px) !important;
+    margin:16px auto !important;
+    padding:12px !important;
+    border-radius:22px !important;
+  }
+  #case-studies.cm-case-studies {width:calc(100% - 16px) !important;margin:16px auto !important;padding:14px !important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .section :is(.floating-card,.stat,.tool,.hl,.evidence-card,.stack-panel,.proj-card,.skill-cat,.dl-card,.t-card,.contact-card,.cc-tile),
+  #case-studies :is(.cm-case-item,.cm-case-panel) {transition:none !important;}
+}

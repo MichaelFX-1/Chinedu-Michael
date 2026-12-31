@@ -285,9 +285,9 @@ function coverBlock(p) {
   const previewUrl = hasCustomPreview ? p.previewImage : (hasLivePreview
     ? `https://image.thum.io/get/width/1440/crop/1000/wait/5/noanimate/${p.link}`
     : "");
-  return `<div class="pc-cover pc-cover--preview${hasPreview ? " has-preview" : " preview-unavailable"}">
+  return `<div class="pc-cover pc-cover--preview${p.codeName === "pow2" ? " pc-cover--fullpage" : ""}${hasPreview ? " has-preview" : " preview-unavailable"}">
     ${hasPreview
-      ? `<img class="project-preview-image${p.codeName === "quiz" ? " project-preview-image--quiz" : ""}" src="${esc(previewUrl)}" alt="${esc(p.title)} preview" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.pc-cover').classList.add('preview-unavailable');this.remove();">`
+      ? `<img class="project-preview-image${p.codeName === "quiz" ? " project-preview-image--quiz" : ""}${p.codeName === "pow2" ? " project-preview-image--fullpage" : ""}" src="${esc(previewUrl)}" alt="${esc(p.title)} preview" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.pc-cover').classList.add('preview-unavailable');this.remove();">`
       : ""}
     <div class="preview-fallback" aria-label="Preview unavailable">
       <span class="preview-fallback-label">${hasPreview ? (hasCustomPreview ? "CERTIFICATE PREVIEW" : "LIVE WEBSITE PREVIEW") : "ACHIEVEMENT"}</span>

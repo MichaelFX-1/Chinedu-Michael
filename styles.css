@@ -2804,3 +2804,101 @@ body.cm-usecase-open{overflow:hidden}.cm-usecase-modal{position:fixed;z-index:20
 @keyframes cmBackdropIn{from{opacity:0}to{opacity:1}}@keyframes cmWindowIn{from{opacity:0;transform:translateY(22px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:650px){.proj-links[data-liquid-actions]{gap:.2rem;padding:.24rem}.proj-links[data-liquid-actions] .proj-action{min-height:35px;padding:.52rem .68rem;font-size:.7rem}.cm-usecase-modal{padding:.35rem}.cm-usecase-window{max-height:96dvh;border-radius:1.1rem}.cm-usecase-scroll{padding:1rem .8rem}.cm-usecase-modal .cm-case-content{grid-template-columns:1fr;gap:.7rem}.cm-usecase-modal .cm-case-block.is-full{grid-column:auto}.cm-usecase-modal .cm-case-links{padding-top:1rem}}
 @media(prefers-reduced-motion:reduce){.cm-usecase-backdrop,.cm-usecase-window{animation:none}.proj-link-indicator,.cm-usecase-close{transition:none}}
+
+
+/* Hero professional summary + four-action CTA hierarchy. */
+#hero .hero-professional-summary{
+  display:inline-block;
+  max-width:710px;
+  margin:0 0 1.35rem;
+  padding:1rem 1.25rem;
+  border:1px solid rgba(225,177,42,.42);
+  border-left:5px solid #e5b82f;
+  border-radius:1.05rem;
+  color:#282516;
+  background:linear-gradient(115deg,#ffe58a 0%,#ffd65b 54%,#ffeb9e 100%);
+  box-shadow:0 14px 34px rgba(190,143,22,.18),inset 0 1px 0 rgba(255,255,255,.7);
+  font-size:clamp(.94rem,1.18vw,1.06rem);
+  font-weight:600;
+  line-height:1.75;
+  letter-spacing:-.012em;
+}
+#hero .hero-identity-tagline{
+  gap:.66rem;
+  margin-bottom:1.7rem;
+}
+#hero .hero-identity-item{
+  min-height:2.9rem;
+  padding:.72rem 1.08rem;
+  font-size:clamp(.94rem,1.48vw,1.12rem);
+}
+#hero .hero-identity-name{margin-bottom:1.15rem}
+#hero .hero-cta-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.72rem;
+  margin-top:.25rem;
+}
+#hero .hero-cta-row>a{
+  min-height:48px;
+  justify-content:center;
+  font-size:.88rem;
+  font-weight:750;
+}
+#hero .hero-cta-row .btn-download{
+  display:inline-flex;
+  align-items:center;
+  gap:.55rem;
+  padding:.82rem 1.15rem;
+  border:1px solid rgba(255,255,255,.72);
+  border-radius:999px;
+  color:var(--fg);
+  background:linear-gradient(140deg,rgba(255,255,255,.82),rgba(215,231,247,.42));
+  box-shadow:0 8px 22px rgba(22,66,111,.11),inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter:blur(18px) saturate(170%);
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+#hero .hero-cta-row .btn-download:hover{
+  transform:translateY(-3px);
+  border-color:rgba(75,145,211,.55);
+  box-shadow:0 14px 28px rgba(22,66,111,.17),inset 0 1px 0 #fff;
+}
+#hero .btn-download-icon{
+  display:inline-grid;
+  place-items:center;
+  width:1.55rem;
+  height:1.55rem;
+  border-radius:50%;
+  color:#fff;
+  background:linear-gradient(135deg,#2475bd,#4c9be0);
+  font-size:1rem;
+  line-height:1;
+}
+#hero .btn-download--portfolio .btn-download-icon{font-size:.82rem}
+[data-theme="dark"] #hero .hero-professional-summary{
+  color:#30250a;
+  background:linear-gradient(115deg,#f9d66b,#efbd3f 54%,#ffe69a);
+  border-color:rgba(255,220,125,.55);
+  box-shadow:0 14px 34px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.55);
+}
+[data-theme="dark"] #hero .hero-cta-row .btn-download{
+  color:#eef6ff;
+  border-color:rgba(190,220,250,.25);
+  background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(67,104,145,.2));
+  box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.18);
+}
+@media(max-width:900px){
+  #hero .hero-professional-summary{text-align:left}
+  #hero .hero-cta-row{justify-content:center}
+}
+@media(max-width:600px){
+  #hero .hero-professional-summary{padding:.9rem 1rem;font-size:.91rem;line-height:1.65}
+  #hero .hero-cta-row{display:grid;grid-template-columns:1fr 1fr;gap:.62rem}
+  #hero .hero-cta-row>a{min-width:0;padding:.82rem .72rem;font-size:.78rem}
+  #hero .hero-cta-row .btn-download{padding:.78rem .62rem}
+  #hero .hero-identity-item{min-height:2.62rem;padding:.62rem .86rem;font-size:.91rem}
+}
+@media(prefers-reduced-motion:reduce){
+  #hero .hero-cta-row .btn-download{transition:none}
+}

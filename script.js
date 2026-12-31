@@ -516,7 +516,7 @@ requestAnimationFrame(() => moveNavIndicator(sectionNavLinks[0]));
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const revealSelector = [
   ".reveal", ".skill-row", ".floating-card", ".stat", ".tool",
-  ".section-head", ".evidence-card", ".stack-panel", ".cm-case-item",
+  ".section-head", ".cm-case-item",
   ".contact-card", ".contact-form", ".cc-tile"
 ].join(", ");
 const revealTargets = [...document.querySelectorAll(revealSelector)];
@@ -648,7 +648,4 @@ document.getElementById("contactForm").addEventListener("submit", e => {
 
 
 
-const stack = ["HTML5", "CSS3", "JavaScript ES6+", "TypeScript", "React", "Tailwind CSS", "CSS Grid", "Flexbox", "DOM APIs", "localStorage", "REST APIs", "Git", "GitHub", "Chrome DevTools", "VS Code", "Figma", "Netlify"];
 
-// Dynamically populates the tech stack items inside the evidence section's stack cloud panel
-document.getElementById("stackCloud").innerHTML = stack.map(x => `<span class="stack-item">${esc(x)}</span>`).join("");

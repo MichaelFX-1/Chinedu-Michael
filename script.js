@@ -264,71 +264,62 @@ const caseStudies = [
   ],links:["https://github.com/MichaelFX-1/Portfolio-Template-2"]}
 ];
 
-const cmEscape = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-// function cmCaseCard(item,index){
 
-
-function cmCaseCard(item,index){
-   const blocks=item.blocks.map(block=>`<div class="cm-case-block ${block[2]?'is-full':''}"><h4>${cmEscape(block[0])}</h4><p>${cmEscape(block[1])}</p></div>`).join('');
-   const links=item.links.map((url,j)=>`<a class="cm-case-link ${j===0&&item.links.length>1?'is-primary':''}" href="${cmEscape(url)}" target="_blank" rel="noopener noreferrer">${j===0&&item.links.length>1?'Live project  ':'GitHub  '}</a>`).join('');
-   const isOpen=index===0;
-   return `<article class="cm-case-item ${isOpen?'is-open':''}">
-     <button class="cm-case-trigger" type="button" aria-expanded="${isOpen}" aria-controls="cm-case-panel-${index}">
-       <span class="cm-case-no">${cmEscape(item.no)}</span>
-       <div class="cm-case-title-wrap">
-         <span class="cm-case-title">${cmEscape(item.project)}</span>
-         <span class="cm-case-summary">${cmEscape(item.summary)}</span>
-       </div>
-       <span class="cm-case-plus" aria-hidden="true">+</span>
-     </button>
-     <div class="cm-case-panel" id="cm-case-panel-${index}"><div class="cm-case-panel-inner"><div class="cm-case-content">${blocks}</div><div class="cm-case-links">${links}</div></div></div>
-   </article>`;
+/* Contextual project case-study modal. */
+const caseStudyByProject = new Map(caseStudies.map(item => [item.project, item]));
+caseStudyByProject.set("Personal Portfolio", caseStudyByProject.get("Chinedu Michael Portfolio"));
+const useCaseModal = document.createElement("div");
+useCaseModal.className = "cm-usecase-modal";
+useCaseModal.id = "cmUseCaseModal";
+useCaseModal.hidden = true;
+useCaseModal.setAttribute("role", "dialog");
+useCaseModal.setAttribute("aria-modal", "true");
+useCaseModal.setAttribute("aria-labelledby", "cmUseCaseTitle");
+useCaseModal.innerHTML = '<div class="cm-usecase-backdrop" data-usecase-close></div><section class="cm-usecase-window" role="document" tabindex="-1"><header class="cm-usecase-topbar"><div class="cm-usecase-topcopy"><span class="cm-usecase-kicker">PROJECT DEEP DIVE · USE CASE</span><span class="cm-usecase-counter"></span></div><button class="cm-usecase-close" type="button" aria-label="Close use case" data-usecase-close>×</button></header><div class="cm-usecase-scroll"><div class="cm-usecase-heading"><span class="cm-case-badge">USE CASE / IMPLEMENTATION / EVIDENCE</span><h2 id="cmUseCaseTitle"></h2><p class="cm-usecase-summary"></p></div><figure class="cm-usecase-visual" hidden><img alt="" loading="lazy" decoding="async"><figcaption>PROJECT INTERFACE PREVIEW</figcaption></figure><div class="cm-case-content"></div><div class="cm-case-links"></div></div></section>';
+document.body.appendChild(useCaseModal);
+let lastUseCaseTrigger = null;
+function openProjectUseCase(project, trigger) {
+  const item = caseStudyByProject.get(project);
+  const projectData = devProjects.find(entry => entry.title === project);
+  if (!item) return;
+  lastUseCaseTrigger = trigger || document.activeElement;
+  useCaseModal.querySelector("#cmUseCaseTitle").textContent = item.project;
+  useCaseModal.querySelector(".cm-usecase-summary").textContent = item.summary;
+  useCaseModal.querySelector(".cm-usecase-counter").textContent = "CASE STUDY " + item.no + " / 08";
+  const visual = useCaseModal.querySelector(".cm-usecase-visual");
+  const visualImage = visual.querySelector("img");
+  const liveUrl = projectData && projectData.link;
+  if (liveUrl && /^https:\/\//i.test(liveUrl) && liveUrl.includes(".netlify.app")) {
+    visual.hidden = false;
+    visualImage.src = "https://image.thum.io/get/width/1440/crop/900/noanimate/" + liveUrl;
+    visualImage.alt = item.project + " live website interface preview";
+  } else {
+    visual.hidden = true;
+    visualImage.removeAttribute("src");
+    visualImage.alt = "";
+  }
+  useCaseModal.querySelector(".cm-case-content").innerHTML = item.blocks.map(block =>
+    '<article class="cm-case-block ' + (block[2] ? "is-full" : "") + '"><h3>' + cmEscape(block[0]) + '</h3><p>' + cmEscape(block[1]) + '</p></article>'
+  ).join("");
+  useCaseModal.querySelector(".cm-case-links").innerHTML = item.links.map((url,index) =>
+    '<a class="cm-case-link ' + (index===0 && item.links.length>1 ? "is-primary" : "") + '" href="' + cmEscape(url) + '" target="_blank" rel="noopener noreferrer">' + (index===0 && item.links.length>1 ? "Live project ↗" : "GitHub ↗") + '</a>'
+  ).join("");
+  useCaseModal.hidden = false;
+  document.body.classList.add("cm-usecase-open");
+  useCaseModal.querySelector(".cm-usecase-close").focus();
 }
-
-const cmRoot=document.getElementById('cmCaseStudies');
-if(cmRoot){
-  cmRoot.innerHTML=caseStudies.map(cmCaseCard).join('');
-  cmRoot.addEventListener('click',event=>{
-    const button=event.target.closest('.cm-case-trigger');
-    if(!button)return;
-    const item=button.closest('.cm-case-item');
-    const willOpen=!item.classList.contains('is-open');
-    /* Accordion behavior: keep only one case study expanded at a time. */
-    cmRoot.querySelectorAll('.cm-case-item').forEach(row=>{
-      row.classList.remove('is-open');
-      row.querySelector('.cm-case-trigger').setAttribute('aria-expanded','false');
-    });
-    if(willOpen){item.classList.add('is-open');button.setAttribute('aria-expanded','true');}
-  });
+function closeProjectUseCase() {
+  if (useCaseModal.hidden) return;
+  useCaseModal.hidden = true;
+  document.body.classList.remove("cm-usecase-open");
+  if (lastUseCaseTrigger && typeof lastUseCaseTrigger.focus === "function") lastUseCaseTrigger.focus();
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+useCaseModal.addEventListener("click", event => {
+  if (event.target.closest("[data-usecase-close]")) closeProjectUseCase();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !useCaseModal.hidden) closeProjectUseCase();
+});
 const downloads = [
   {
     title:"Frontend Developer Portfolio",
@@ -381,29 +372,24 @@ function projCard(p, opts = {}) {
   const featured = opts.featured ? " proj-card--featured" : "";
   const isLiveSite = /^https?:\/\//i.test(p.link) && String(p.link).includes(".netlify.app");
   const isSourceLink = String(p.link || "").includes("github.com");
-  const primaryLabel = opts.kind === "experience"
-    ? "Professional link ↗"
-    : isLiveSite ? "Live site ↗" : isSourceLink ? "Source ↗" : "Project link ↗";
-  const showSecondary = p.github && p.github !== p.link;
-  const secondaryLabel = opts.kind === "experience" ? "Related profile ↗" : "GitHub ↗";
-  return `<article class="floating-card proj-card proj-card--template${featured}">
-    ${coverBlock(p)}
-    <div class="pc-body">
-      <div class="pc-meta-row">
-        <div class="pc-meta">${esc(p.year)} · ${esc(p.category)}</div>
-        <a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer" class="pc-arrow" aria-label="Open primary link for ${esc(p.title)}">↗</a>
-      </div>
-      <h4 class="pc-title">${esc(p.title)}</h4>
-      <p class="pc-desc">${esc(p.description)}</p>
-      <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
-      <div class="proj-links">
-        ${showSecondary ? `<a href="${esc(p.github)}" target="_blank" rel="noopener noreferrer" class="link-accent">${secondaryLabel}</a>` : ""}
-        <a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer" class="link-accent">${primaryLabel}</a>
-      </div>
-    </div>
-  </article>`;
+  const secondaryUrl = p.github && p.github !== p.link ? p.github : "";
+  const caseStudy = opts.kind === "experience" ? null : caseStudyByProject.get(p.title);
+  const actions = [];
+  if (secondaryUrl) actions.push({label:"GitHub ↗",url:secondaryUrl});
+  if (isLiveSite) actions.push({label:"Live ↗",url:p.link});
+  else if (!secondaryUrl && isSourceLink) actions.push({label:"GitHub ↗",url:p.link});
+  else if (!isSourceLink && p.link) actions.push({label:"Project ↗",url:p.link});
+  return '<article class="floating-card proj-card proj-card--template' + featured + '">' +
+    coverBlock(p) +
+    '<div class="pc-body"><div class="pc-meta-row"><div class="pc-meta">' + esc(p.year) + ' · ' + esc(p.category) + '</div>' +
+    '<a href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer" class="pc-arrow" aria-label="Open primary link for ' + esc(p.title) + '">↗</a></div>' +
+    '<h4 class="pc-title">' + esc(p.title) + '</h4><p class="pc-desc">' + esc(p.description) + '</p>' +
+    '<div class="tags">' + p.tags.map(t => '<span class="tag">' + esc(t) + '</span>').join("") + '</div>' +
+    '<div class="proj-links" data-liquid-actions><span class="proj-link-indicator" aria-hidden="true"></span>' +
+    actions.map(action => '<a href="' + esc(action.url) + '" target="_blank" rel="noopener noreferrer" class="proj-action">' + action.label + '</a>').join("") +
+    (caseStudy ? '<button type="button" class="proj-action proj-action--case" data-case-project="' + esc(p.title) + '">Use Case <span aria-hidden="true">↗</span></button>' : '') +
+    '</div></div></article>';
 }
-
 function skillCatCard(c) {
   return `<div class="floating-card skill-cat">
     <div class="skill-head"><div class="ico">${c.icon}</div><h3>${esc(c.title)}</h3></div>
@@ -424,6 +410,31 @@ document.getElementById("devProjects").innerHTML = devProjects.map((p, i) => pro
 document.getElementById("skillsGrid").innerHTML = skillCategories.map(skillCatCard).join("");
 document.getElementById("experienceGrid").innerHTML = experience.map(p => projCard(p, { kind: "experience" })).join("");
 document.getElementById("downloadsGrid").innerHTML = downloads.map(dlCard).join("");
+
+/* Independent sliding liquid-glass selector for each project's action rail. */
+document.querySelectorAll("[data-liquid-actions]").forEach(group => {
+  const indicator = group.querySelector(".proj-link-indicator");
+  const actions = Array.from(group.querySelectorAll(".proj-action"));
+  function activate(action) {
+    if (!indicator || !action) return;
+    const a = action.getBoundingClientRect();
+    const g = group.getBoundingClientRect();
+    indicator.style.width = a.width + "px";
+    indicator.style.transform = "translateX(" + (a.left - g.left) + "px)";
+    indicator.style.opacity = "1";
+    actions.forEach(link => link.classList.toggle("is-active", link === action));
+  }
+  actions.forEach(action => {
+    action.addEventListener("click", () => {
+      activate(action);
+      if (action.hasAttribute("data-case-project")) openProjectUseCase(action.dataset.caseProject, action);
+    });
+    action.addEventListener("focus", () => activate(action));
+  });
+  if (actions[0]) requestAnimationFrame(() => activate(actions[0]));
+  window.addEventListener("resize", () => activate(group.querySelector(".proj-action.is-active") || actions[0]));
+});
+
 
 /* =================== Behavior =================== */
 const root = document.documentElement;

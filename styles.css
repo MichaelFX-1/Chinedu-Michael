@@ -2627,3 +2627,203 @@ h1, h2, h3, h4 { letter-spacing: -.025em; }
     0 3px 6px rgba(0,0,0,.2),
     inset 0 1px 0 rgba(255,255,255,.16) !important;
 }
+
+
+/* =========================================================
+   LIQUID GLASS PASS — translucent floating navigation + tactile CTAs
+   ========================================================= */
+
+/* Keep the floating navigation legible while allowing page content
+   and colour to remain visibly present beneath its glass surface. */
+.navbar {
+  background:rgba(255,255,255,.34) !important;
+  border:1px solid rgba(255,255,255,.72) !important;
+  box-shadow:
+    0 18px 48px rgba(16,42,76,.12),
+    0 3px 10px rgba(16,42,76,.045),
+    inset 0 1px 0 rgba(255,255,255,.88),
+    inset 0 -1px 0 rgba(255,255,255,.24) !important;
+  -webkit-backdrop-filter:blur(34px) saturate(215%) brightness(1.035) !important;
+  backdrop-filter:blur(34px) saturate(215%) brightness(1.035) !important;
+  isolation:isolate;
+}
+[data-theme="dark"] .navbar {
+  background:rgba(8,22,39,.48) !important;
+  border-color:rgba(185,215,245,.2) !important;
+  box-shadow:
+    0 20px 52px rgba(0,0,0,.28),
+    0 3px 12px rgba(0,0,0,.18),
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(255,255,255,.035) !important;
+  -webkit-backdrop-filter:blur(36px) saturate(190%) brightness(1.08) !important;
+  backdrop-filter:blur(36px) saturate(190%) brightness(1.08) !important;
+}
+.nav-inner {
+  position:relative;
+  z-index:1;
+}
+
+/* A shared glass lens: glossy upper edge, soft liquid highlight,
+   translucent colour and a deeper contact shadow. Background images
+   add the glass finish without replacing theme-specific text colours. */
+.btn-primary,
+.btn-outline,
+.btn-accent,
+.btn-dark,
+#navLinks > a.nav-cta,
+#contact .contact-card .cc-actions > a.cc-btn-primary,
+#contact .contact-card .cc-actions > a.cc-btn-ghost,
+.contact-form button[type="submit"],
+.service-select-trigger,
+.menu-btn {
+  position:relative;
+  border:1px solid rgba(255,255,255,.48) !important;
+  background-image:
+    radial-gradient(ellipse at 22% 0%,rgba(255,255,255,.36),transparent 58%),
+    linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.035)) !important;
+  box-shadow:
+    0 10px 22px rgba(16,42,76,.16),
+    0 3px 7px rgba(16,42,76,.08),
+    inset 0 1px 0 rgba(255,255,255,.48),
+    inset 0 -1px 0 rgba(12,35,62,.1) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(175%);
+  backdrop-filter:blur(16px) saturate(175%);
+  transition:
+    transform .28s cubic-bezier(.2,.8,.2,1),
+    box-shadow .28s ease,
+    border-color .28s ease,
+    background-color .28s ease !important;
+}
+.btn-outline {
+  background-color:rgba(255,255,255,.38) !important;
+  border-color:rgba(44,105,164,.34) !important;
+}
+.btn-primary,
+.btn-accent,
+.btn-dark,
+#navLinks > a.nav-cta,
+#contact .contact-card .cc-actions > a.cc-btn-primary,
+#contact .contact-card .cc-actions > a.cc-btn-ghost,
+.contact-form button[type="submit"] {
+  overflow:hidden;
+}
+.btn-primary:hover,
+.btn-outline:hover,
+.btn-accent:hover,
+.btn-dark:hover,
+#navLinks > a.nav-cta:hover,
+#contact .contact-card .cc-actions > a.cc-btn-primary:hover,
+#contact .contact-card .cc-actions > a.cc-btn-ghost:hover,
+.contact-form button[type="submit"]:hover,
+.service-select-trigger:hover,
+.menu-btn:hover {
+  transform:translateY(-3px) !important;
+  border-color:rgba(255,255,255,.76) !important;
+  box-shadow:
+    0 16px 30px rgba(16,42,76,.2),
+    0 5px 10px rgba(16,42,76,.09),
+    inset 0 1px 0 rgba(255,255,255,.62),
+    inset 0 -1px 0 rgba(12,35,62,.08) !important;
+}
+.btn-primary:active,
+.btn-outline:active,
+.btn-accent:active,
+.btn-dark:active,
+#navLinks > a.nav-cta:active,
+#contact .contact-card .cc-actions > a.cc-btn-primary:active,
+#contact .contact-card .cc-actions > a.cc-btn-ghost:active,
+.contact-form button[type="submit"]:active,
+.service-select-trigger:active,
+.menu-btn:active {
+  transform:translateY(1px) scale(.985) !important;
+  box-shadow:
+    0 3px 7px rgba(16,42,76,.14),
+    inset 0 2px 5px rgba(12,35,62,.12),
+    inset 0 1px 0 rgba(255,255,255,.28) !important;
+}
+
+/* Dark glass uses a cool reflective rim and controlled shadow falloff. */
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .btn-outline,
+[data-theme="dark"] .btn-accent,
+[data-theme="dark"] .btn-dark,
+[data-theme="dark"] #navLinks > a.nav-cta,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-primary,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-ghost,
+[data-theme="dark"] .contact-form button[type="submit"],
+[data-theme="dark"] .service-select-trigger,
+[data-theme="dark"] .menu-btn {
+  border-color:rgba(190,220,250,.24) !important;
+  background-image:
+    radial-gradient(ellipse at 22% 0%,rgba(220,240,255,.2),transparent 58%),
+    linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.018)) !important;
+  box-shadow:
+    0 11px 25px rgba(0,0,0,.32),
+    0 3px 8px rgba(0,0,0,.2),
+    inset 0 1px 0 rgba(255,255,255,.2),
+    inset 0 -1px 0 rgba(0,0,0,.18) !important;
+}
+[data-theme="dark"] .btn-outline {
+  background-color:rgba(17,37,59,.46) !important;
+  border-color:rgba(155,197,237,.34) !important;
+}
+[data-theme="dark"] .btn-primary:hover,
+[data-theme="dark"] .btn-outline:hover,
+[data-theme="dark"] .btn-accent:hover,
+[data-theme="dark"] .btn-dark:hover,
+[data-theme="dark"] #navLinks > a.nav-cta:hover,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-primary:hover,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-ghost:hover,
+[data-theme="dark"] .contact-form button[type="submit"]:hover,
+[data-theme="dark"] .service-select-trigger:hover,
+[data-theme="dark"] .menu-btn:hover {
+  border-color:rgba(205,230,255,.4) !important;
+  box-shadow:
+    0 17px 34px rgba(0,0,0,.38),
+    0 5px 11px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(255,255,255,.26),
+    inset 0 -1px 0 rgba(0,0,0,.14) !important;
+}
+[data-theme="dark"] .btn-primary:active,
+[data-theme="dark"] .btn-outline:active,
+[data-theme="dark"] .btn-accent:active,
+[data-theme="dark"] .btn-dark:active,
+[data-theme="dark"] #navLinks > a.nav-cta:active,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-primary:active,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-ghost:active,
+[data-theme="dark"] .contact-form button[type="submit"]:active,
+[data-theme="dark"] .service-select-trigger:active,
+[data-theme="dark"] .menu-btn:active {
+  box-shadow:
+    0 3px 8px rgba(0,0,0,.24),
+    inset 0 2px 5px rgba(0,0,0,.28),
+    inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+
+/* Retain crisp, accessible keyboard focus on the new glass surfaces. */
+.btn-primary:focus-visible,
+.btn-outline:focus-visible,
+.btn-accent:focus-visible,
+.btn-dark:focus-visible,
+#navLinks > a.nav-cta:focus-visible,
+#contact .contact-card .cc-actions > a:focus-visible,
+.contact-form button[type="submit"]:focus-visible,
+.service-select-trigger:focus-visible,
+.menu-btn:focus-visible {
+  outline:2px solid #4c99e1 !important;
+  outline-offset:3px !important;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .btn-primary,
+  .btn-outline,
+  .btn-accent,
+  .btn-dark,
+  #navLinks > a.nav-cta,
+  #contact .contact-card .cc-actions > a,
+  .contact-form button[type="submit"],
+  .service-select-trigger,
+  .menu-btn {
+    transition:none !important;
+  }
+}

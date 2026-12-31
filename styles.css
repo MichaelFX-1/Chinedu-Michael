@@ -2827,3 +2827,189 @@ h1, h2, h3, h4 { letter-spacing: -.025em; }
     transition:none !important;
   }
 }
+
+
+/* =========================================================
+   CRYSTAL LIQUID GLASS — stronger clarity, transparency and presence
+   Reference direction: Liquid Glass Mobile Navbar + Liquid Glass Buttons.
+   ========================================================= */
+
+/* A genuinely floating glass capsule: the page remains visible through
+   the surface instead of being hidden behind a dense frosted panel. */
+.navbar {
+  top:14px !important;
+  left:50% !important;
+  right:auto !important;
+  width:min(calc(100% - 36px),1320px) !important;
+  border:1px solid rgba(255,255,255,.82) !important;
+  border-radius:999px !important;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.12) 48%,rgba(255,255,255,.19) 100%) !important;
+  -webkit-backdrop-filter:blur(19px) saturate(225%) brightness(1.08) !important;
+  backdrop-filter:blur(19px) saturate(225%) brightness(1.08) !important;
+  box-shadow:
+    0 14px 38px rgba(16,42,76,.12),
+    0 3px 9px rgba(16,42,76,.055),
+    inset 0 1.5px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(255,255,255,.48),
+    inset 1px 0 0 rgba(255,255,255,.36),
+    inset -1px 0 0 rgba(255,255,255,.36) !important;
+  transform:translateX(-50%) !important;
+  overflow:visible !important;
+  transition:background .28s ease,box-shadow .28s ease,border-color .28s ease !important;
+}
+.nav-inner {
+  min-height:66px;
+  padding: .72rem 1.45rem !important;
+}
+[data-theme="dark"] .navbar {
+  border-color:rgba(214,235,255,.42) !important;
+  background:
+    linear-gradient(180deg,rgba(33,57,82,.46) 0%,rgba(13,29,48,.28) 48%,rgba(21,42,65,.38) 100%) !important;
+  -webkit-backdrop-filter:blur(20px) saturate(205%) brightness(1.13) !important;
+  backdrop-filter:blur(20px) saturate(205%) brightness(1.13) !important;
+  box-shadow:
+    0 17px 44px rgba(0,0,0,.27),
+    0 3px 10px rgba(0,0,0,.16),
+    inset 0 1.5px 0 rgba(255,255,255,.38),
+    inset 0 -1px 0 rgba(255,255,255,.10),
+    inset 1px 0 0 rgba(255,255,255,.12),
+    inset -1px 0 0 rgba(255,255,255,.12) !important;
+}
+
+/* Make the pill read as clear, polished glass: brighter top rim,
+   visible liquid reflection and a more substantial floating shadow.
+   Keep each control's established fill and text colour intact. */
+.btn-primary,
+.btn-outline,
+.btn-accent,
+.btn-dark,
+#navLinks > a.nav-cta,
+#contact .contact-card .cc-actions > a.cc-btn-primary,
+#contact .contact-card .cc-actions > a.cc-btn-ghost,
+.contact-form button[type="submit"],
+.service-select-trigger,
+.menu-btn {
+  border:1px solid rgba(255,255,255,.78) !important;
+  background-image:
+    radial-gradient(ellipse 115% 95% at 18% -12%,rgba(255,255,255,.78) 0%,rgba(255,255,255,.28) 30%,transparent 66%),
+    linear-gradient(155deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.12) 42%,rgba(255,255,255,.025) 100%) !important;
+  box-shadow:
+    0 13px 26px rgba(16,42,76,.19),
+    0 4px 9px rgba(16,42,76,.10),
+    inset 0 1.5px 0 rgba(255,255,255,.92),
+    inset 0 -1px 0 rgba(13,42,70,.13),
+    inset 1px 0 0 rgba(255,255,255,.28),
+    inset -1px 0 0 rgba(255,255,255,.28) !important;
+  -webkit-backdrop-filter:blur(11px) saturate(210%) !important;
+  backdrop-filter:blur(11px) saturate(210%) !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.12);
+}
+.btn-outline {
+  background-color:rgba(255,255,255,.54) !important;
+  border-color:rgba(42,105,166,.42) !important;
+}
+.btn-primary:hover,
+.btn-outline:hover,
+.btn-accent:hover,
+.btn-dark:hover,
+#navLinks > a.nav-cta:hover,
+#contact .contact-card .cc-actions > a.cc-btn-primary:hover,
+#contact .contact-card .cc-actions > a.cc-btn-ghost:hover,
+.contact-form button[type="submit"]:hover,
+.service-select-trigger:hover,
+.menu-btn:hover {
+  transform:translateY(-4px) scale(1.025) !important;
+  border-color:rgba(255,255,255,.98) !important;
+  box-shadow:
+    0 19px 34px rgba(16,42,76,.23),
+    0 7px 13px rgba(16,42,76,.12),
+    inset 0 1.5px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(13,42,70,.10),
+    inset 1px 0 0 rgba(255,255,255,.4),
+    inset -1px 0 0 rgba(255,255,255,.4) !important;
+}
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .btn-outline,
+[data-theme="dark"] .btn-accent,
+[data-theme="dark"] .btn-dark,
+[data-theme="dark"] #navLinks > a.nav-cta,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-primary,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-ghost,
+[data-theme="dark"] .contact-form button[type="submit"],
+[data-theme="dark"] .service-select-trigger,
+[data-theme="dark"] .menu-btn {
+  border-color:rgba(218,239,255,.46) !important;
+  background-image:
+    radial-gradient(ellipse 115% 95% at 18% -12%,rgba(238,248,255,.42) 0%,rgba(211,234,255,.14) 32%,transparent 66%),
+    linear-gradient(155deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.065) 48%,rgba(255,255,255,.015) 100%) !important;
+  box-shadow:
+    0 14px 29px rgba(0,0,0,.34),
+    0 4px 10px rgba(0,0,0,.2),
+    inset 0 1.5px 0 rgba(255,255,255,.48),
+    inset 0 -1px 0 rgba(0,0,0,.22),
+    inset 1px 0 0 rgba(255,255,255,.14),
+    inset -1px 0 0 rgba(255,255,255,.14) !important;
+}
+[data-theme="dark"] .btn-outline {
+  background-color:rgba(19,43,67,.56) !important;
+  border-color:rgba(178,214,248,.48) !important;
+}
+[data-theme="dark"] .btn-primary:hover,
+[data-theme="dark"] .btn-outline:hover,
+[data-theme="dark"] .btn-accent:hover,
+[data-theme="dark"] .btn-dark:hover,
+[data-theme="dark"] #navLinks > a.nav-cta:hover,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-primary:hover,
+[data-theme="dark"] #contact .contact-card .cc-actions > a.cc-btn-ghost:hover,
+[data-theme="dark"] .contact-form button[type="submit"]:hover,
+[data-theme="dark"] .service-select-trigger:hover,
+[data-theme="dark"] .menu-btn:hover {
+  border-color:rgba(235,247,255,.72) !important;
+  box-shadow:
+    0 20px 38px rgba(0,0,0,.4),
+    0 7px 14px rgba(0,0,0,.23),
+    inset 0 1.5px 0 rgba(255,255,255,.58),
+    inset 0 -1px 0 rgba(0,0,0,.18) !important;
+}
+
+/* The expanded mobile menu is a second glass pane, not an opaque sheet. */
+@media (max-width:860px) {
+  .navbar {
+    top:10px !important;
+    width:calc(100% - 20px) !important;
+    border-radius:24px !important;
+  }
+  .nav-inner {
+    min-height:60px;
+    padding:.62rem 1rem !important;
+  }
+  .nav-links {
+    top:calc(100% + 9px) !important;
+    left:0 !important;
+    right:0 !important;
+    padding:1.2rem 1.25rem !important;
+    border:1px solid rgba(255,255,255,.76) !important;
+    border-radius:22px !important;
+    background:rgba(255,255,255,.58) !important;
+    -webkit-backdrop-filter:blur(20px) saturate(210%) !important;
+    backdrop-filter:blur(20px) saturate(210%) !important;
+    box-shadow:
+      0 16px 34px rgba(16,42,76,.16),
+      inset 0 1px 0 rgba(255,255,255,.9) !important;
+  }
+  [data-theme="dark"] .nav-links {
+    border-color:rgba(205,230,255,.3) !important;
+    background:rgba(9,25,43,.76) !important;
+    box-shadow:
+      0 18px 38px rgba(0,0,0,.32),
+      inset 0 1px 0 rgba(255,255,255,.18) !important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .navbar,.btn-primary,.btn-outline,.btn-accent,.btn-dark,
+  #navLinks > a.nav-cta,#contact .contact-card .cc-actions > a,
+  .contact-form button[type="submit"],.service-select-trigger,.menu-btn {
+    transition:none !important;
+  }
+}
